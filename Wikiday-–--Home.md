@@ -1,1 +1,1 @@
-Welcome to the BotCatalog wiki!
+Welcome to the Wikiday, BotCatalog wiki!
