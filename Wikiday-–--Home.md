@@ -1,1 +1,0 @@
-Welcome to the Wikiday, BotCatalog wiki!
