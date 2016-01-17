@@ -1,5 +1,9 @@
 *Note: Commands prefixed with `$` should be copied/typed without that symbol. It only serves to show that the command should be run in a shell.*
+### Table of Contents
+i. [Cloning the Repo](#cloning)  
+ii. [Importing into Eclipse](#importing)
 
+<a name="cloning"></a>
 ## I. Cloning the Repo
 
 1. Open `Terminal` (or any shell) on your computer.
@@ -9,6 +13,7 @@
 It is essential that you include the `--recursive` flag, as the repository currently contains
 Once it has finished cloning, you may import it into Eclipse:
 
+<a name="importing"></a>
 ## II. Importing into Eclipse
 1. Open Eclipse.
 2. When you are prompted to select a workspace, you can specify a location you choose. We recommend that you use the default location that is pre-filled (just press `Return` when prompted).
