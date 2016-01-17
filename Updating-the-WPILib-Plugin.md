@@ -1,0 +1,22 @@
+**Time Required:** 5-10 minutes, depending on internet speed
+
+*Note: When there is a WPILib update available, you should update the plugin ASAP. If you do not do this, do not expect any code on your computer to work (it still might, but do not expect it to).*
+
+1. Open `Eclipse`.
+2. Go to `Help --> Install New Software`.
+3. Select `edu.wpi` from the "Work with:" menu.
+![Work with: wpilib](http://www.t4904.xyz/wiki/images/updating_wpilib/work_with.png)
+4. Check the box to the left of `WPILib Robot Development`.
+5. Click `Next`.
+6. Click `Next` again.
+7. Click the radio button to the left of `I accept the terms of the license agreement`.
+![I accept](http://www.t4904.xyz/wiki/images/updating_wpilib/i_accept.png)
+8. Click `Finish`.
+9. Wait for the `Installing Software` dialog to complete, or click `Run in Background`. The download may take a while.
+10. You will be warned of installing unsigned software. In general, you should only install software when you trust the party you downloaded it from. However, in this case, you must ignore that best practice and click `OK` anyway. 😁
+![Unsigned software](http://www.t4904.xyz/wiki/images/updating_wpilib/unsigned_software.png)
+11. When prompted, click `Yes` to restart Eclipse. When Eclipse opens again, the WPILib plugin will have been updated.
+
+### Troubleshooting
+**`edu.wpi` does not appear in the `Work with:` list**
+Have you installed the WPILib plugin? It must be initially installed before updating. Otherwise, contact a programming team member for help.
