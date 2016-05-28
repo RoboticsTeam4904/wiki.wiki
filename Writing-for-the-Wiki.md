@@ -7,9 +7,14 @@
 - a text or Markdown editor
 
 ## Essential Knowledge
-In the end, remember that these guidelines exist to *guide* you in writing. You, as the author, can and should use your own judgement to decide what is and isn't helpful, necesarry, and graciously professional; you should be proud of your work and break these "rules" if you feel you need to.
+In the end, remember that these guidelines exist to *guide* you in writing. You, as the author, can and should use your own judgement to decide what is and isn't helpful, necessary, and graciously professional; you should be proud of your work and break these "rules" if you feel you need to.
 
 Also, *please* try to fix little formatting errors in Markdown. It's really fussy; for example, a numbered list won't work write without the proper preceding spacing. I suggest using a Markdown GUI like MacDown or Mou (both available via `$ brew cask install` / http://caskroom.io), especially since the GitHub editor is weird; for example, the "undo" functionality undoes way too much.
+
+Finally, if you aren't familiar with Markdown, there exist copious resources for your consumption. We recommend the following:
+
+1. Complete @gjtorikian's [MarkdownTutorial](https://www.markdowntutorial.com) for an introduction to the syntax.  
+2. Read up on [Github flavored Markdon](https://guides.github.com/features/mastering-markdown/#GitHub-flavored-markdown), an extension of Markdown syntax that adds a few features and is automatically enabled on GitHub .md files.
 
 ## Determine the Page Type
 Is your article a...  
