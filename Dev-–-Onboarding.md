@@ -15,7 +15,7 @@ Once it has finished cloning, you may import it into Eclipse:
 
 <a name="importing"></a>
 ## II. Importing into Eclipse
-1. Download and open Eclipse.
+1. Download and open Eclipse (particularly, Eclipse IDE for Java Developers).
     * Because reasons (and a non-backwards compatible change to the plugin API), Eclipse NEON will not work with the WPILib plugin. You'll need to download one from the [legacy release page for MARS](https://eclipse.org/downloads/packages/release/Mars/2), the previous version.
 2. When you are prompted to select a workspace, you can specify a location you choose. We recommend that you use the default location that is pre-filled (just press `Return` when prompted).
 3. Wait for the IDE (Eclipse is an **I**ntegrated **D**evelopment **E**nvironment) to finish loading; the main welcome will become visible.
