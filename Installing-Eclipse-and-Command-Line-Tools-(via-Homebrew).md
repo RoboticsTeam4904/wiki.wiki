@@ -1,3 +1,5 @@
+**Time Required:** 5-20 minutes, depending on internet speed
+
 Note: Commands prefixed with $ should be copied/typed without that symbol. It only serves to show that the command should be run in a shell.
 
 ## Installing Homebrew
