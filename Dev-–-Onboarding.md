@@ -9,7 +9,7 @@ ii. [Importing into Eclipse](#importing)
 1. Open `Terminal` (or any shell) on your computer.
 2. Use `cd` to navigate to the directory in which you'd like to make a copy of the repository.
 3. Run the clone command: 
-```$ git clone git@github.com:RoboticsTeam4904/Offseason2015-A.git --recursive```
+```$ git clone git@github.com:RoboticsTeam4904/2016-Code.git --recursive```
 It is essential that you include the `--recursive` flag, as the repository currently contains
 Once it has finished cloning, you may import it into Eclipse:
 
