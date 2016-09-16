@@ -4,7 +4,7 @@
 
 1. Open `Eclipse`.
 2. Go to `Help --> Install New Software`.
-3. If `edu.wpi` appears in the "Work with:" menu, select it. Otherwise, enter `http://first.wpi.edu/FRC/roborio/release/eclipse/`.
+3. If `edu.wpi` appears in the "Work with:" menu, select it. Otherwise, enter `http://first.wpi.edu/FRC/roborio/release/eclipse/`, click `Add...`, and name it "FRC" or something.
 ![Work with: wpilib](http://www.t4904.xyz/wiki/images/updating_wpilib/work_with.png)
 4. Check the box to the left of `WPILib Robot Development`.
 5. Click `Next`.
