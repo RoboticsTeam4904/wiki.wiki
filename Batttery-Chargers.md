@@ -1,7 +1,7 @@
 4904 uses non-Pb specific battery chargers. Although this offers us improved battery charge states and is less expensive, it can make using the chargers more difficult.
 
 When you first connect a charger to power, the screen should look like:
-![Image not loaded](images/DSCN4797.JPG)
+![Image not loaded](/images/DSCN4797.JPG)
 
 Connect the battery to the charger now.
 
