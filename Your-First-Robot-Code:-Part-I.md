@@ -12,12 +12,13 @@
     ![Select a Wizard](images/select_wizard.png)
 3. Then, in the popup window (shown above), select *WPILib Robot Java Development &rarr; Robot Java Project* and click "Next >". Make sure NOT to select the example project, or any other one except "Robot Java Project". While these are fine templates for other projects, this tutorial assumes that you've selected "Robot Java Project".
     ![New Robot Java Project Screen](images/new_robot_project.png)
-4. In the "Project Name" field, type a name you'd like to give you project. The one in the picture below is called "FirstRobotEver". Remember to use only letter and numbers: no spaces or special characters.
+4. In the "Project Name" field, type a name you'd like to give you project. The one in the picture below is called "FirstRobotEver". Remember to use only letters and numbers: no spaces or special characters.
 5. Make sure that the Package value reads "org.usfirst.frc.team4904.robot". If it doesn't, find a senior programmer to help you configure your Eclipse configuration.
 6. Under Project Type, select "Iterative Robot". This is a template that will help you to create a simple robot program.
 7. Click "Finish."
 8. Now, on the left of the main Eclipse window, there appears a panel called "Package Explorer". This list will show you all the different projects you've created yourself as well as those you've imported from other sources (like the team's repositories). You should see your new project in that list (mine's called `FirstRobotEver`) accompanied by a *disclosure triangle* (little grey triange pointing towards the name of the project). If you've used Eclipse before (like I have), you may have more than one project there.
 10. Click on the disclosure triangles to reveal `FirstRobotEver` &rarr; `src` &rarr; `org.usfirst.frc.team4904.robot`.
+
 	<img alt="First Robot Ever" src="images/first_robot_ever_hierarchy.png" height="300px" />
 11. Open `Robot.java` (double-click).
 </details>
@@ -37,7 +38,7 @@ public class Robot extends IterativeRobot {
     public void robotInit() {
     	/* The robot code has started up.
     	   This code will run once per robot run, which happens
-    	   after every deploy or time the robot turns on/is restarted).
+    	   after every deploy or time the robot turns on/is restarted.
 		   You should initialize the entire robot here.
 		*/
     }
@@ -61,7 +62,7 @@ public class Robot extends IterativeRobot {
     }
     
     public void teleopInit() {
-    	/* The autonomous period has started.
+    	/* The teleoperated period has started.
     	   This code will be run once at the
     	   start of autonomous mode.
     	*/
@@ -76,7 +77,7 @@ public class Robot extends IterativeRobot {
     }
     
     public void testInit() {
-    	/* The autonomous period has started.
+    	/* The teleoperated period has started.
     	   This code will be run once at the
     	   start of autonomous mode.
     	*/
