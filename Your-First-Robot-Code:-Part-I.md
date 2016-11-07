@@ -1,13 +1,11 @@
-Your First Robot Code: Part I
-=========
-### The `IterativeRobot` Class and the *init/periodic* Pattern
-----------
+### a.k.a. The `IterativeRobot` Class and the *init/periodic* Pattern
+<hr>
 
 **Prerequesites**: Eclipse installation, WPILib plugin, proficient knowledge of Java class structure and inheritance
 
 ## Create an `IterativeRobot` Template
 <details markdown>
-<summary>Click here to learn how to create a project from the template. </summary>
+<summary>Learn how to create a robot program project from the `IterativeRobot` template. </summary>
 
 1. Open Eclipse.
 2. Select *File &rarr; New &rarr; Other...*
@@ -28,7 +26,7 @@ Your First Robot Code: Part I
 
 The file that was generated from the template has a fair amount of boilerplate code: stuff that will be convenient for bigger projects, but not essential for your initial understanding.
 
-The basic structure of the Robot class, however, is as follows:
+The basic structure of the Robot class, however, is as follows: (make sure to read the code comments—that's where all the explanation is!)
 
 ```java
 package org.usfirst.frc.team4904.robot;
