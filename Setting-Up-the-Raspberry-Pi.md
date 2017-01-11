@@ -1,6 +1,7 @@
 # Setting up the Raspberry Pi
 ## Time required
 20 minutes (ish)
+
 ## Materials
 * Raspberry Pi
 * SD card with a Raspberry Pi operating system on it (probably Raspbian)
@@ -11,12 +12,14 @@
 * Raspberry Pi Camera
 * USB Keyboard and Mouse
 * Human
+
 ## Setting up the hardware
 1. Attach the Raspberry Pi camera to the Raspberry Pi
 2. Plug the power source, ethernet cable, HDMI cable, and USB keyboard and mouse into the Pi.
 3. Plug the other end of the ethernet cable into an ethernet port.
 4. Plug the other end of the HDMI cable into the monitor or projector and turn it on.
 5. If things don't start appearing on the monitor, fiddle with the cables (particularly the power source and until it works. It's also possible that the power source doesn't supply enough power.
+
 ## Connecting to the pi.
 1. Make sure the pi is connected to the internet.
 2. Open a command line and run ```ifconfig```.
