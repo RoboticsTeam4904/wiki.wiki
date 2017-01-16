@@ -10,7 +10,7 @@ If you have an already set up bot. Just do this:
 2. Adjust thresholds
 3. At the top, `Tools` -> `Generate Code` (python)
 4. `scp pi@IP_ADDRESS PATH_TO_FILE`
-5. `ssh pi@IP_ADRESS` (password: raspberry) and run `GripRunner.py`
+5. `ssh pi@IP_ADDRESS` (password: raspberry) and run `GripRunner.py`
 
 ## I. Connect
 1. Check connections and power
