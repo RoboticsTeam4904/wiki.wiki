@@ -29,8 +29,8 @@ Is your article a...
 
 1. Provide a time estimate. Format it like:  
 	`**Time Required:** 5-10 minutes`
-2. If any prerequesties are required, list them:  
-	`**Prerequesites:** 5-10 minutes`
+2. If any prerequisties are required, list them:  
+	`**Prerequisites:** 5-10 minutes`
 3. Break the procedure into broad steps, and give each one a section title:  
 	`## I. Cloning the Repo`
 4. Using Markdown numbered lists, explain each step:
