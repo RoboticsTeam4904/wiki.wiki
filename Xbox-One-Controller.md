@@ -1,8 +1,12 @@
+### Requirements
+**Time Required:** 5-10 minutes
+**Prerequisites:** Robot code ready to rumble
+
 ### Table of Contents
 
-i, [Setting up the Xbox One Controller](#setup)
+i. [Setting up the Xbox One Controller](#setup)
 
-ii, [Xbox Controller Methods](#methods)
+ii. [Xbox Controller Methods](#methods)
 
 <a name="setup"></a>
 ## I. Setting up the Xbox One Controller
