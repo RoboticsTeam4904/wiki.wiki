@@ -116,7 +116,7 @@ which can be interacted with either through setting function pointers for certai
 frequently to run all of the callbacks. Writing is done through the `CAN_write` function.
 
 <a name="debugging"></a>
-## V. Debugging
+## V. CAN Debugging
 
 **Last Updated:** 01/29/2017
 
