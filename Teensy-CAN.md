@@ -2,7 +2,8 @@
 i. [CAN Overview](#overview)  
 ii. [CAN Electronics](#electronics)  
 iii. [CAN RoboRIO Programming](#roborio_code)  
-iiii. [CAN Teensy Programming](#teensy_code)
+iv. [CAN Teensy Programming](#teensy_code)  
+v. [CAN Debugging](#debugging)
 
 <a name="overview"></a>
 ## I. CAN Overview
@@ -76,19 +77,21 @@ this pin needs to be grounded to have maximum speed.
 <a name="roborio_code"></a>
 ## III. RoboRIO Programming
 
-**Last Updated:** 01/25/2017
+**Last Updated:** 01/29/2017
 
 On the RoboRIO side, the lowest level class is the CANJNI class. This class provides a
 `FRCNetCommCANSessionMuxSendMessage` and a `FRCNetCommCANSessionMuxReceiveMessage` function.
 The `FRCNetCommCANSessionMuxSendMessage` takes in a message ID, 8 bytes of data, and a retransmit
 period. The `FRCNetCommCANSessionMuxReceiveMessage` takes in a message ID, a mask for a message ID,
 and a timestamp ByteBuffer. The RoboRIO (in apparent violation of the CAN standard) uses one 32 bit
-integer for the message ID (and cares about bits between 11 and 28). This is true for both sending
+integer for the message ID (and cares about bits between 11 and 29). This is true for both sending
 and recieving. The retransmit period allows one to tell the RoboRIO to keep sending a message with
 a certain interval, in milliseconds. The transmission can be stopped by calling the function with
 the same message ID and the retransmit period set to -1. The mask for receive message allows one to
-ignore certain bits in the message ID. Typically, this should be set to 0x0FFFFFFF, as there is
-usually only one message ID one is looking for. Bits 29-32 should not be set.
+ignore certain bits in the message ID. Typically, this should be set to 0x1FFFFFFF, as there is
+usually only one message ID one is looking for. Bit 30 is used for request for remote data, which
+should be 0. Bit 31 is used for ID extension, and also should be 0. Bit 32 is not used, and should
+be 0.
 
 In order to simplify usage of these, the `CustomCAN` class provides a simpler and safer interface.
 `CustomCAN` requires a name and an ID for construction, and provides 8 byte read and write methods.
@@ -99,15 +102,59 @@ The `CANSensor` class extends `CustomCAN` and provides a function to read a pair
 a CAN device. Most sensors that use CAN will send their values as two integers.
 
 <a name="teensy_code"></a>
-## IIII. Teensy Programming
+## IV. Teensy Programming
 
 **Last Updated:** 01/25/2017
 
-On the Teensy side, the lowest level code is the (FlexCAN)[https://github.com/teachop/FlexCAN_Library]
+On the Teensy side, the lowest level code is the [FlexCAN](https://github.com/teachop/FlexCAN_Library)
 library. This code provides a variety of functions, the most significant being a write and read function,
 each of which take in a special `CAN_message_t` struct.
 
-The TeensyCANBase class provides a simpler interface to FlexCAN. It uses a callback system for reading,
+The TeensyCANBase library provides a simpler interface to FlexCAN. It uses a callback system for reading,
 which can be interacted with either through setting function pointers for certain CAN message IDs via
 `CAN_add_id` or by passing AbstractTeensyCAN objects to `CAN_add`. It is important to call `CAN_update`
 frequently to run all of the callbacks. Writing is done through the `CAN_write` function.
+
+<a name="debugging"></a>
+## V. Debugging
+
+**Last Updated:** 01/29/2017
+
+Given the importance of the CAN bus to power distribution, pneumatics control, motor control, and sensing,
+it is importance that CAN bus issues be resolved as quickly as possible. Here are some of the signs to look
+for in debugging the CAN bus.
+
+The PDP, PCM, and Talons all have indicator lights. The lights on these devices blink yellow while the robot
+is disabled. They will blink either briefly or consistently red when there are issues with a given device's
+connection to the RoboRIO. The PDP and PCM turn green when the robot is enabled. Talons turn solid yellow.
+The `CTRE CAN Recieve Timeout` error that appears on the Driver Station is a manifestation of a CAN error
+related to the PDP, PCM, or a Talon.
+
+The most common issue is a disconnected wire. The CAN bus tends to be long and pass through almost every
+part of the robot, which makes it easy for a wire to be disconnected. If some of the PDP, PCM, and Talons
+begin flashing red, then it is probable that there is a disconnected wire. The break in the wire is between
+the last device with the good indicator light pattern and the first device with the bad indicator pattern.
+Note that the light pattern is an indicator for connection with the RoboRIO, so starting at the device that
+is reporting a CAN bus connection error and moving towards the RoboRIO is a good strategy.
+
+Another common issue is the `CAN data outdated` error. This error is specific to Teensy CAN boards. The cause
+of this error is a Teensy board being disconnected, unpowered, or incorrectly programmed. The entire bus being
+disconnected case is probably fairly unlikely without the error also appearing for the PDP. It is also possible
+for the Teensy to be disconnected from the MCP2551. This is unlikely on a competition robot, but could occur
+on a breadboard. This can be checked fairly easily, and also manifests as 8 second delays when `CAN_write` is
+called. The unpowered issue can be subtle, as there are multiple failure points. If possible, try connecting a
+USB cable to the Teensy and check if the error persists. This is also a good opportunity to reprogram the Teensy
+so you are sure it is using the correct CAN IDs. If the board is unpowered, measure voltages at various places to
+try to isolate the issue. If dealing with a CAN ID issue, be sure to keep in mind that the `CAN data outdated`
+error prints CAN IDs in base 10, while IDs are typically written in base 16.
+
+Fairly uncommon on competition circuits, but possible, are incorrectly connected wires. Only if every PDP,
+PCM, and Talon is flashing red is this the error. Look for the wires connected backwards at some point on
+the CAN bus.
+
+Finally, there is the possibility of Teensy CAN board chip failure. Both the Teensy and the MCP2551 can fail,
+although both of these cases are unlikely with proper use. In general, if it is possible to upload code to
+the Teensy, the Teensy is still working. Watch for significant heat generation as a precursor to Teensy
+failure. In general, they should not be noticably above room temperature. MCP2551 failure is generally
+marked on the Teensy side by the previously mentioned 8 second delays. In addition, the PDP, PCM, and all
+Talons should begin flashing red.
