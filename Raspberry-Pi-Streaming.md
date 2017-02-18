@@ -32,9 +32,11 @@ We then use the command
 ```
 :while1
 
-"C:\Program Files (x86)\Nmap\ncat.exe" 10.1.60.58 2224 | "C:\Program Files\MPlayer\mplayer.exe" -fps 2000 -demuxer h264es -
+"C:\Program Files (x86)\Nmap\ncat.exe" 10.1.60.58 2224 | "C:\Program Files\MPlayer\mplayer.exe" -fps 60 -demuxer h264es -
 
 goto :while1
 ```
+
+`-fps` should be twice the Pi's `fps`.
 
 This is wrapped in the equivalent of a while loop, which means that it will try to reconnect if either side dies.
