@@ -11,7 +11,7 @@ ii. [Windows Side](#windows)
 We are currently using `raspivid`'s built-in TCP server in a while loop.
 
 ```
-while sleep 1; do raspivid -n -o tcp://0.0.0.0:2224 -l -fps 20 -w 640 -h 480 -t 0 -b 1000000; done
+while sleep 1; do raspivid -n -o tcp://0.0.0.0:2224 -l -fps 30 -w 640 -h 480 -t 0 -b 1000000; done
 ```
 
 This is wrapped in a while loop, which means that it will try to reconnect if either side dies.
@@ -32,7 +32,7 @@ We then use the command
 ```
 :while1
 
-"C:\Program Files (x86)\Nmap\ncat.exe" 10.1.60.58 2224 | "C:\Users\carter\Documents\MPlayer-x86_64-r37905+g1f5630a\mplayer.exe" -fps 2000 -demuxer h264es -
+"C:\Program Files (x86)\Nmap\ncat.exe" 10.1.60.58 2224 | "C:\Program Files\MPlayer\mplayer.exe" -fps 2000 -demuxer h264es -
 
 goto :while1
 ```
