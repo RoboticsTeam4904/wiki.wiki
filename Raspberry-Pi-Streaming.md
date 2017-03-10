@@ -32,7 +32,7 @@ We then use the command
 ```
 :while1
 
-"C:\Program Files (x86)\Nmap\ncat.exe" 10.1.60.58 2224 | "C:\Program Files\MPlayer\mplayer.exe" -fps 60 -demuxer h264es -
+"C:\Program Files (x86)\Nmap\ncat.exe" 10.49.4.103 2224 | "C:\Program Files\MPlayer\mplayer.exe" -fps 60 -demuxer h264es -
 
 goto :while1
 ```
