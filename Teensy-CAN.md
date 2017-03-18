@@ -8,18 +8,20 @@ v. [CAN Debugging](#debugging)
 <a name="overview"></a>
 ## I. CAN Overview
 
-**Last Updated:** 01/24/2017
-
 CAN (controller area network) is a system for allowing many devices to
 communicate in electrically noisy environments in real time. Devices that
 we use that use CAN in FRC are the RoboRIO, the PCM, the PDP, and Talon SRX
 motor controllers, in addition to the Teensy CAN boards. A device connected
 to the CAN bus is occasionally referred to as a CAN node or a node.
 
+### I.I Why CAN?
+
+We found that it was impractical to connect all of the sensors we wanted to have on our robot directly to the roborio. We also had many applications where it would be nicer to have a smaller, more real-time system that can reliably process data packets from sensors such as a LIDAR or handle more interrupts from sensors such as encoders than the Roborio can handle. The common solution would be to use a protocol such as I2C or serial, but both of these have more significant downsides than CAN. I2C has problems handling cables longer than about 1 meter, and works sub-optimally in high electrical noise environments. RS-232 serial may be used for higher signal robustness, however it is harder to interface directly to sensors. The roborio also has a limited number of serial ports available, and this method also creates a lot more complexity in wire management. 
+
+CAN bus uses differential signaling on two data pins. Any nodes can send data (multimaster). Electrical noise can still alter the CAN signals, but because the wires are twisted, they receive the same alterations. In this way, the voltages stay the same relative to each other, and the difference remains constant.
+
 <a name="electronics"></a>
 ## II. CAN Electronics
-
-**Last Updated:** 01/25/2017
 
 ### General CAN Electronics
 
@@ -77,8 +79,6 @@ this pin needs to be grounded to have maximum speed.
 <a name="roborio_code"></a>
 ## III. RoboRIO Programming
 
-**Last Updated:** 01/29/2017
-
 On the RoboRIO side, the lowest level class is the CANJNI class. This class provides a
 `FRCNetCommCANSessionMuxSendMessage` and a `FRCNetCommCANSessionMuxReceiveMessage` function.
 The `FRCNetCommCANSessionMuxSendMessage` takes in a message ID, 8 bytes of data, and a retransmit
@@ -104,8 +104,6 @@ a CAN device. Most sensors that use CAN will send their values as two integers.
 <a name="teensy_code"></a>
 ## IV. Teensy Programming
 
-**Last Updated:** 01/25/2017
-
 On the Teensy side, the lowest level code is the [FlexCAN](https://github.com/teachop/FlexCAN_Library)
 library. This code provides a variety of functions, the most significant being a write and read function,
 each of which take in a special `CAN_message_t` struct.
@@ -117,8 +115,6 @@ frequently to run all of the callbacks. Writing is done through the `CAN_write` 
 
 <a name="debugging"></a>
 ## V. CAN Debugging
-
-**Last Updated:** 01/29/2017
 
 Given the importance of the CAN bus to power distribution, pneumatics control, motor control, and sensing,
 it is importance that CAN bus issues be resolved as quickly as possible. Here are some of the signs to look
