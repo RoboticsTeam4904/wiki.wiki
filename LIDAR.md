@@ -177,13 +177,14 @@ It first verifies that following:
 <a name="can_interface"></a>
 ## III. CAN Interface
 
-**Last Updated:** 01/21/2017
+**Last Updated:** 03/17/2017
 
-Due to the (relative) complexity of the LIDAR data, it does not use the standard CANSensor interface.
-
-There are two pieces of data provided by the Teensy attached to the LIDAR sensor.
+There are three pieces of data provided by the Teensy attached to the LIDAR sensor.
 
 * A CANEncoder providing the rotation speed of the LIDAR sensor, as read by the unit itself
-* 4 bytes of data for the x coordinate and 4 bytes of data for the y coordinate
+* 4 bytes of data for the angle and 4 bytes of data for the distance to a location slightly in front of the center of the boiler
+* 4 bytes of data for the angle and 4 bytes of data for the distance to the center of the front of the boiler
 
 These are provided at seperate CAN message IDs.
+
+The first piece of location data allows to robot to rotate and then drive to a location from which it can then rotate and drive to the flush against the front of the boiler, which is the optimal location for operating our ball launching mechanism.
