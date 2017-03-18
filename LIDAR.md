@@ -7,8 +7,6 @@ iii. [CAN Interface](#can_interface)
 <a name="neato_lidar"></a>
 ## I. Neato LIDAR
 
-**Last Updated:** 01/21/2017
-
 _Based on information from [XV11 Hacking Wikispaces](https://xv11hacking.wikispaces.com/)_
 
 #### 1. Hardware
@@ -100,8 +98,6 @@ at least once every 4 milliseconds.
 <a name="algorithm_overview"></a>
 ## II. Algorithm Overview
 
-**Last Updated:** 01/21/2017
-
 The LIDAR processing algorithm (2017) has 6 stages:
 
 1. Interpolation  
@@ -176,8 +172,6 @@ It first verifies that following:
 
 <a name="can_interface"></a>
 ## III. CAN Interface
-
-**Last Updated:** 01/21/2017
 
 Due to the (relative) complexity of the LIDAR data, it does not use the standard CANSensor interface.
 
