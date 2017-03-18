@@ -16,7 +16,7 @@ we use that use CAN in FRC are the RoboRIO, the PCM, the PDP, and Talon SRX
 motor controllers, in addition to the Teensy CAN boards. A device connected
 to the CAN bus is occasionally referred to as a CAN node or a node.
 
-## I.I Why CAN?
+### I.I Why CAN?
 
 We found that it was impractical to connect all of the sensors we wanted to have on our robot directly to the roborio. We also had many applications where it would be nicer to have a smaller, more real-time system that can reliably process data packets from sensors such as a LIDAR or handle more interrupts from sensors such as encoders than the Roborio can handle. The common solution would be to use a protocol such as I2C or serial, but both of these have more significant downsides than CAN. I2C has problems handling cables longer than about 1 meter, and works sub-optimally in high electrical noise environments. RS-232 serial may be used for higher signal robustness, however it is harder to interface directly to sensors. The roborio also has a limited number of serial ports available, and this method also creates a lot more complexity in wire management. 
 
