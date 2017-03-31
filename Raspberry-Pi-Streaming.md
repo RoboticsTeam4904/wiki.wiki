@@ -19,7 +19,8 @@ Conventional camera streaming systems use motion JPEG to send video to the drive
 We are currently using `raspivid`'s built-in TCP server in a while loop.
 
 ```
-while sleep 1; do raspivid -n -o tcp://0.0.0.0:2224 -l -fps 30 -w 640 -h 480 -t 0 -q 30 -ex sport; done
+while sleep 1; do raspivid -n -l -fps 30 -w 640 -h 480 -t 0 -b 1000000 -ex sport | nc -l 2224; done
+while sleep 1; do raspivid -n -l -fps 30 -w 640 -h 480 -t 0 -b 1000000 -ex sport -o tcp://0.0.0.0:2224; done
 ```
 
 This is wrapped in a while loop, which means that it will try to reconnect if either side dies.
