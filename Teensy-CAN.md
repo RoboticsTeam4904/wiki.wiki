@@ -79,27 +79,89 @@ this pin needs to be grounded to have maximum speed.
 <a name="roborio_code"></a>
 ## III. RoboRIO Programming
 
-On the RoboRIO side, the lowest level class is the CANJNI class. This class provides a
-`FRCNetCommCANSessionMuxSendMessage` and a `FRCNetCommCANSessionMuxReceiveMessage` function.
-The `FRCNetCommCANSessionMuxSendMessage` takes in a message ID, 8 bytes of data, and a retransmit
-period. The `FRCNetCommCANSessionMuxReceiveMessage` takes in a message ID, a mask for a message ID,
-and a timestamp ByteBuffer. The RoboRIO (in apparent violation of the CAN standard) uses one 32 bit
-integer for the message ID (and cares about bits between 11 and 29). This is true for both sending
-and recieving. The retransmit period allows one to tell the RoboRIO to keep sending a message with
-a certain interval, in milliseconds. The transmission can be stopped by calling the function with
-the same message ID and the retransmit period set to -1. The mask for receive message allows one to
-ignore certain bits in the message ID. Typically, this should be set to 0x1FFFFFFF, as there is
-usually only one message ID one is looking for. Bit 30 is used for request for remote data, which
-should be 0. Bit 31 is used for ID extension, and also should be 0. Bit 32 is not used, and should
-be 0.
+###JNI Documentation
+#####Purpose of JNI
+The general purpose of JNI is because it's difficult to communicate from Java directly to the FPGA. When we send commands through the CPU the messages go to the FPGA, which send data to PWN, DIO, CAN, etc. Java cannot communicate directly to the FPGA, but because C++ is compiled natively, we use JNI to send Java data through C++ to the FPGA.
+#####How JNI works in the code base
+######Writing to CAN
+Take a look at the code to write data to CAN, and break it down.
 
-In order to simplify usage of these, the `CustomCAN` class provides a simpler and safer interface.
-`CustomCAN` requires a name and an ID for construction, and provides 8 byte read and write methods.
-There is also a protected function that returns a ByteBuffer, which can more easily be converted
-into other datatypes.
+```
+public void writeSafely(byte[] data) {
+		ByteBuffer canData = ByteBuffer.allocateDirect(8);
+		canData.put(data);
+		CANJNI.FRCNetCommCANSessionMuxSendMessage(messageID, canData, CANJNI.CAN_SEND_PERIOD_NO_REPEAT);
+}
+```
+The function takes in a byte array of data, and with that...
 
-The `CANSensor` class extends `CustomCAN` and provides a function to read a pair of integers from
-a CAN device. Most sensors that use CAN will send their values as two integers.
+1. The first line, `ByteBuffer canData = ByteBuffer.allocateDirect(8);`, allows the message that you are sending to take up 64 bits — it's directly allocating 8 bytes: `ByteBuffer.allocateDirect(8);`.
+
+2. The second line, `canData.put(data);`, copies the data from the byte array into the current byte buffer (very, very necessary).
+
+3. The third line, `CANJNI.FRCNetCommCANSessionMuxSendMessage(messageID, canData, CANJNI.CAN_SEND_PERIOD_NO_REPEAT);`, calls a function that takes in 3 variables — the `messageID`, the `canData`, and `CANJNI.CAN_SEND_PERIOD_NO_REPEAT`.
+	* The `messageID` allows the reader of the message to know what they should with the message.
+	* The `canData` is the actual data to send.
+	* The `CANJNI.CAN_SEND_PERIOD_NO_REPEAT`, or at least that slot, is the frequency to resend the messages. Because the variable `CANJNI.CAN_SEND_PERIOD_NO_REPEAT` itself is set to 0, it only sends once. Generally, we leave this value along.
+
+######Reading Byte Buffers from CAN
+Again, let's break down the method of reading byte buffers from CAN.
+
+```
+protected ByteBuffer readBuffer() throws CANMessageUnavailableException {
+		IntBuffer idBuffer = ByteBuffer.allocateDirect(4).asIntBuffer();
+		idBuffer.clear();
+		idBuffer.put(0, Integer.reverseBytes(messageID));
+		ByteBuffer timestamp = ByteBuffer.allocate(4);
+		try {
+			return CANJNI.FRCNetCommCANSessionMuxReceiveMessage(idBuffer, 0x1fffffff, timestamp);
+		}
+		catch (CANMessageNotFoundException e) {
+			throw new CANMessageUnavailableException("Unable to read CAN device " + getName() + " with ID 0x" + Integer.toHexString(messageID), e);
+		}
+	}
+```
+First of all, notice the declaration of the function. It has the ability to throw an error if there isn't a CAN message. Also, it's protected because, to quote Carter T, "byte buffers are annoying".
+
+1. The first line, `IntBuffer idBuffer = ByteBuffer.allocateDirect(4).asIntBuffer();`, allocates 4 bytes for the byte buffer as an int buffer. It is required to be an int buffer.
+2. It then clears any previous data in the id buffer in `idBuffer.clear();`.
+3. This next line, `idBuffer.put(0, Integer.reverseBytes(messageID));`, is kinda complicated. Let's break it down. It will read the message ID from the file itself... backwards. It reads it backwards because in a string of 0s and 1s, it can read forwards-backwards and vice versa. Because teensies and the Roborio represent bytes in different directions, you need to reverse the direction of the bytes.
+4. It then leaves 4 bytes for a timestamp in `ByteBuffer timestamp = ByteBuffer.allocate(4);`.
+5. Next, it attempts to read from CAN the data, with the declaration `return CANJNI.FRCNetCommCANSessionMuxReceiveMessage(idBuffer, 0x1fffffff, timestamp);`.
+		* The `idBuffer` is the messageID to read from.
+	* The `0x1fffffff` takes the 32 bytes that are recieved, and it makes the first 3 bits 0s, as those are just being used by interals. You can change this constant to change the modifications upon the reading, but please don't.
+	* It then gives you the `timestamp`, in case you accidentally don't read the most recent file.
+6. Finally, if a `CANMessageNotFoundException`, it returns an error which says the name of the CAN messageID that could not be read.
+
+######Reading in CAN
+Let's break it down!
+
+```
+public byte[] read() throws CANMessageUnavailableException {
+		ByteBuffer dataBuffer = readBuffer();
+		if (dataBuffer == null) {
+			return null;
+		}
+		if (dataBuffer.remaining() <= 0) {
+			return null;
+		}
+		dataBuffer.rewind();
+		byte[] data = new byte[dataBuffer.remaining()];
+		for (int i = 0; i < dataBuffer.remaining(); i++) {
+			data[i] = dataBuffer.get(i);
+		}
+		return data;
+	}
+```
+
+Pay attention to ho this could throw an error, if no data is available to read.
+
+1. First, it runs the `readBuffer();` function to take data from the can buffer.
+2. Then, if there is nothing in the buffer or the size is 0, it returns no and thereby cancels the function.
+3. Then, it resets the buffer so that it is able to be read again at `dataBuffer.rewind();`.
+4. Then, it creates a new byte with the size of dataBuffer.
+5. It then copies the data from `dataBuffer` to the data byte.
+6. It then returns that data.
 
 <a name="teensy_code"></a>
 ## IV. Teensy Programming
