@@ -79,15 +79,15 @@ this pin needs to be grounded to have maximum speed.
 <a name="roborio_code"></a>
 ## III. RoboRIO Programming
 
-###JNI Documentation
+### JNI Documentation
 
-#####Purpose of JNI
+##### Purpose of JNI
 
 The general purpose of JNI is because it's difficult to communicate from Java directly to the FPGA. When we send commands through the CPU the messages go to the FPGA, which send data to PWN, DIO, CAN, etc. Java cannot communicate directly to the FPGA, but because C++ is compiled natively, we use JNI to send Java data through C++ to the FPGA.
 
-#####How JNI works in the code base
+##### How JNI works in the code base
 
-######Writing to CAN
+###### Writing to CAN
 
 Take a look at the code to write data to CAN, and break it down.
 
@@ -109,7 +109,7 @@ The function takes in a byte array of data, and with that...
 	* The `canData` is the actual data to send.
 	* The `CANJNI.CAN_SEND_PERIOD_NO_REPEAT`, or at least that slot, is the frequency to resend the messages. Because the variable `CANJNI.CAN_SEND_PERIOD_NO_REPEAT` itself is set to 0, it only sends once. Generally, we leave this value along.
 
-######Reading Byte Buffers from CAN
+###### Reading Byte Buffers from CAN
 
 Again, let's break down the method of reading byte buffers from CAN.
 
@@ -139,7 +139,7 @@ First of all, notice the declaration of the function. It has the ability to thro
 	* It then gives you the `timestamp`, in case you accidentally don't read the most recent file.
 6. Finally, if a `CANMessageNotFoundException`, it returns an error which says the name of the CAN messageID that could not be read.
 
-######Reading in CAN
+###### Reading in CAN
 
 Let's break it down!
 
