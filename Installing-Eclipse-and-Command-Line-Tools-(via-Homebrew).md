@@ -7,4 +7,4 @@ Note: Commands prefixed with $ should be copied/typed without that symbol. It on
 2. Install [Homebrew](https://brew.sh).
 3. Tap Caskroom: `$ brew tap caskroom/cask`
 4. Tap the Homebrew repo repository: `$ brew tap RoboticsTeam4904/BotBrew`
-5. Now, install Eclipse like: `$ brew cask install eclipse-mars-java`
+5. Now, install Eclipse like: `$ brew cask install eclipse-neon-java`
