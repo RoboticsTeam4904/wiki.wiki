@@ -16,7 +16,7 @@ Once it has finished cloning, you may import it into Eclipse:
 <a name="importing"></a>
 ## II. Importing into Eclipse
 1. [Install Eclipse here](https://github.com/RoboticsTeam4904/wiki/wiki/Installing-Eclipse-and-Command-Line-Tools-(via-Homebrew)).
-    * Because reasons (and a non-backwards compatible change to the plugin API), Eclipse NEON will not work with the WPILib plugin. The linked instructions will have you install MARS, the previous version.
+    * Because reasons (and a non-backwards compatible change to the plugin API), Eclipse OXYGEN will not work with the WPILib plugin. The linked instructions will have you install NEON, the previous version.
 2. Open Eclipse.
 3. When you are prompted to select a workspace, you can specify a location you choose. We recommend that you use the default location that is pre-filled (just press `Return` when prompted).
 4. Wait for the IDE (Eclipse is an **I**ntegrated **D**evelopment **E**nvironment) to finish loading; the main welcome will become visible.
