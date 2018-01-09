@@ -2,6 +2,7 @@
 ### Table of Contents
 i. [Cloning the Repo](#cloning)  
 ii. [Importing into Eclipse](#importing)
+iii. [Configuring Java in Eclipse](#configuring)
 
 <a name="cloning"></a>
 ## I. Cloning the Repo
@@ -30,3 +31,68 @@ Once it has finished cloning, you may import it into Eclipse:
 10. Below, click the checkbox of the repo, and click `Finish`. You should see the project on the lefthand panel of the window, under `Package Explorer`.
 11. Click the disclosure triangle next to the repo's name in the `Package Explorer` to reveal its contents, and then do that same with `src` to show all of the robot code's packages.
 ![Package explorer](http://www.t4904.xyz/wiki/images/onboarding/package_explorer.png)
+
+<a name="configuring"></a>
+## III. Configuring Java in Eclipse
+1. In Eclipse, open the Eclipse preferences from the menu bar: Eclipse > Preferences...
+2. From the choices on the left, select Java > Build Path > Classpath Variables.
+3. In the right panel, you will need to configure your classpath variables. These are the links between the robot code, that works on every computer, and the specific installation of WPILib that you have on your computer. Put differently, since the code talks about WPILib, you need to tell Eclipse where to find WPILib, since it exists on your computer system rather than bundled with the yearly robot code. (As always feel free to ask another programming subteam member/leader if you want further explanation about this.)
+4. Using the `New...` button, add any of the entries below that you do not already see in the list. Important: you must replace `yourusername` in each of the entries below with your home folder name. If you don't know what this is, run the following command in your terminal: `$ echo $USER`
+	<table >
+		<tbody>
+			<tr>
+				<td><b>Name</b></td>
+				<td><b>Path</b></td>
+			</tr>
+			<tr>
+				<td>cscore</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/cscore.jar</td>
+			</tr>
+			<tr>
+				<td>cscore.sources</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/cscore-sources.jar</td>
+			</tr>
+			<tr>
+				<td>networktables</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/ntcore.jar</td>
+			</tr>
+			<tr>
+				<td>networktables.sources</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/ntcore-sources.jar</td>
+			</tr>
+			<tr>
+				<td>opencv</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/opencv.jar</td>
+			</tr>
+			<tr>
+				<td>opencv.sources</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/opencv-sources.jar</td>
+			</tr>
+			<tr>
+				<td>wpilib</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/WPILib.jar</td>
+			</tr>
+			<tr>
+				<td>wpilib.sources</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/WPILib-sources.jar</td>
+			</tr>
+			<tr>
+				<td>wpiutil</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/wpiutil.jar</td>
+			</tr>
+			<tr>
+				<td>wpiutil.sources</td>
+				<td>/Users/yourusername/wpilib/java/current/lib/wpiutil-sources.jar</td>
+			</tr>
+		</tbody>
+	</table>
+	
+5. Press `OK`.
+6. If you are prompted to rebuild the project, press `Yes`.
+7. You are now ready to develop with WPILib and Eclipse!
+
+
+
+
+
+
