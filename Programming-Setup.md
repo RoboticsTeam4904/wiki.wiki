@@ -1,7 +1,7 @@
 *Note: Commands prefixed with `$` should be copied/typed without that symbol. It only serves to show that the command should be run in a shell.*
 ### Table of Contents
 i. [Cloning the Repo](#cloning)  
-ii. [Importing into Eclipse](#importing)
+ii. [Importing into Eclipse](#importing) . 
 iii. [Configuring Java in Eclipse](#configuring)
 
 <a name="cloning"></a>
