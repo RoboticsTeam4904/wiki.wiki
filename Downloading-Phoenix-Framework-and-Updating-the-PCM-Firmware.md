@@ -1,5 +1,3 @@
-# **Downloading Phoenix Framework and Updating the PCM Firmware**
-
 To be able to update the PCM Firmware, you must have the Phoenix Framework installed in the roboRIO.  
 ### Downloading Phoenix Framework:  
 Alternate instructions:  
