@@ -49,7 +49,7 @@ CAN controller converts the signals from a common microcontroller protocol (SPI 
 are popular) to the CAN protocol. The CAN interface then converts the CAN protocol signals
 (which are sent as voltages between 0-5V) to the CAN differential voltage. The Teensy 3.1,
 3.2, 3.5, and 3.6 each have a CAN controller built in, and only require an external CAN
-interface. The MCP2551 chip is that CAN interface.
+interface. The MCP2561 chip is that CAN interface.
 
 ![Image of CAN chips](images/CAN_microchips.png)
 
@@ -58,20 +58,20 @@ are relative to ground. Note that simultaneous TX and RX is not possible (as a n
 reading or writing to the CAN bus, not both); this is drawn here only for the purpose of showing
 that there can be signals on those wires.
 
-The Teensy to MCP2551 connections should be based on the pinouts available at [pjrc.com](https://www.pjrc.com/teensy/teensy32_front_pinout.png)
+The Teensy to MCP2561 connections should be based on the pinouts available at [pjrc.com](https://www.pjrc.com/teensy/teensy32_front_pinout.png)
 
-#### MCP2551 Wiring
+#### MCP2561 Wiring
 
-The MCP2551s we use are in DIP-8 packages. Here is a pinout for one of these:
+The MCP2561s we use are in DIP-8 packages. Here is a pinout for one of these:
 
-![MCP2551 Pinout](http://www.learningaboutelectronics.com/images/MCP2551-CAN-transceiver-pinout.png)
+![MCP2561 Pinout](https://www.elmelectronics.com/wp-content/uploads/2016/07/mcp2561_con_dia-240x195.png)
 
 The TXD and RXD pins are for commmunicating with the CAN controller (TXD to TX and RXD to RX).
 VSS and VDD are ground and power (5V) respectively.
 CANH and CANL connect directly to the CAN bus high (yellow) and low (green).
-If the MCP2551 is at the end of the CAN bus (which should not happen for typical FRC wiring),
+If the MCP2561 is at the end of the CAN bus (which should not happen for typical FRC wiring),
 a ~120 Ohm resistor should be placed between CANH and CANL.
-Rs is the slope control pin. This allows the speed at which the MCP2551 transistions between
+Rs is the slope control pin. This allows the speed at which the MCP2561 transistions between
 sending 1s and 0s to change. The speed decreases as the resistance between this pin and ground
 increases. If at 5V, write is disabled. As the RoboRIO CAN bus operates at high speed mode,
 this pin needs to be grounded to have maximum speed.
@@ -205,7 +205,7 @@ is reporting a CAN bus connection error and moving towards the RoboRIO is a good
 Another common issue is the `CAN data outdated` error. This error is specific to Teensy CAN boards. The cause
 of this error is a Teensy board being disconnected, unpowered, or incorrectly programmed. The entire bus being
 disconnected case is probably fairly unlikely without the error also appearing for the PDP. It is also possible
-for the Teensy to be disconnected from the MCP2551. This is unlikely on a competition robot, but could occur
+for the Teensy to be disconnected from the MCP2561. This is unlikely on a competition robot, but could occur
 on a breadboard. This can be checked fairly easily, and also manifests as 8 second delays when `CAN_write` is
 called. The unpowered issue can be subtle, as there are multiple failure points. If possible, try connecting a
 USB cable to the Teensy and check if the error persists. This is also a good opportunity to reprogram the Teensy
@@ -217,9 +217,9 @@ Fairly uncommon on competition circuits, but possible, are incorrectly connected
 PCM, and Talon is flashing red is this the error. Look for the wires connected backwards at some point on
 the CAN bus.
 
-Finally, there is the possibility of Teensy CAN board chip failure. Both the Teensy and the MCP2551 can fail,
+Finally, there is the possibility of Teensy CAN board chip failure. Both the Teensy and the MCP2561 can fail,
 although both of these cases are unlikely with proper use. In general, if it is possible to upload code to
 the Teensy, the Teensy is still working. Watch for significant heat generation as a precursor to Teensy
-failure. In general, they should not be noticably above room temperature. MCP2551 failure is generally
+failure. In general, they should not be noticably above room temperature. MCP2561 failure is generally
 marked on the Teensy side by the previously mentioned 8 second delays. In addition, the PDP, PCM, and all
 Talons should begin flashing red.
