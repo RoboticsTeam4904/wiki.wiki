@@ -42,12 +42,12 @@ Is your article a...
 	`### Troubleshooting`
 7. Feel free to include notes/NBs wherever you see fit:
 	`*Note: Do stuff and don't do other stuff.*`
-8. Add links to any relevent resources, sources, etc.
+8. Add links to any relevant resources, sources, etc.
 
 ## Writing Up Research
 
 1. Put a table of contents.
-2. Use headings (like those in tutorials) to seperate sections.
+2. Use headings (like those in tutorials) to separate sections.
 3. List your sources at the bottom of your document.
 4. At the top of the document, record the current date:  
 	`**Last Updated:** mm/dd/yy`  
