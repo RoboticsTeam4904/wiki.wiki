@@ -1,21 +1,26 @@
 *Note: Commands prefixed with `$` should be copied/typed without that symbol. It only serves to show that the command should be run in a shell.*
+
+**Prerequisites** : Github account, git
+**Time Required:** 20 - 40 minutes, depending on internet speed
+
 ### Table of Contents
 i. [Cloning the Repo](#cloning)  
 ii. [Importing into Eclipse](#importing)  
 iii. [Configuring Java in Eclipse](#configuring)
+iv. [Setting up CTRE Phoenix and navX-MXP in Eclipse](#phoenix)
 
 <a name="cloning"></a>
 ## I. Cloning the Repo
 
 1. Open `Terminal` (or any shell) on your computer.
 2. Use `cd` to navigate to the directory in which you'd like to make a copy of the repository.
-3. Run the clone command: 
-```$ git clone https://github.com/RoboticsTeam4904/2017-Code.git --recursive```
-It is essential that you include the `--recursive` flag, as the repository currently contains
-Once it has finished cloning, you may import it into Eclipse:
+3. Clone the 2018-Code repo as follows: 
+```$ git clone https://github.com/RoboticsTeam4904/2018-Code.git --recursive```
+It is essential that you include the `--recursive` flag, as the repository currently contains a git submodule, which is a separate git repository in a git repository. Once it has finished cloning, you may import it into Eclipse.
 
 <a name="importing"></a>
 ## II. Importing into Eclipse
+
 1. [Install Eclipse here](https://github.com/RoboticsTeam4904/wiki/wiki/Installing-Eclipse-and-Command-Line-Tools-(via-Homebrew)).
     * Because reasons (and a non-backwards compatible change to the plugin API), Eclipse OXYGEN will not work with the WPILib plugin. The linked instructions will have you install NEON, the previous version.
 2. Open Eclipse.
@@ -34,6 +39,7 @@ Once it has finished cloning, you may import it into Eclipse:
 
 <a name="configuring"></a>
 ## III. Configuring Java in Eclipse
+
 1. In Eclipse, open the Eclipse preferences from the menu bar: Eclipse > Preferences...
 2. From the choices on the left, select Java > Build Path > Classpath Variables.
 3. In the right panel, you will need to configure your classpath variables. These are the links between the robot code, that works on every computer, and the specific installation of WPILib that you have on your computer. Put differently, since the code talks about WPILib, you need to tell Eclipse where to find WPILib, since it exists on your computer system rather than bundled with the yearly robot code. (As always feel free to ask another programming subteam member/leader if you want further explanation about this.)
@@ -89,7 +95,12 @@ Once it has finished cloning, you may import it into Eclipse:
 	
 5. Press `OK`.
 6. If you are prompted to rebuild the project, press `Yes`.
-7. You are now ready to develop with WPILib and Eclipse!
+
+<a name="phoenix"></a>
+## IV. Setting up CTRE Phoenix and navX-MXP in Eclipse
+
+In 2018, WPI developers removed CANTalonSRX, a motor controller class, and navX, a  class for the corresponding imu (inertial measurement unit) from WPILib and moved them back to their third party developers. Follow the instructions [here](Installing-NavX-and-CANTalonSRX.md) to install libraries for both.
+
 
 
 
