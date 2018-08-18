@@ -1,13 +1,14 @@
 *Note: Commands prefixed with `$` should be copied/typed without that symbol. It only serves to show that the command should be run in a shell.*
 
 **Prerequisites** : Github account, git
+
 **Time Required:** 20 - 40 minutes, depending on internet speed
 
 ### Table of Contents
-i. [Cloning the Repo](#cloning)  
-ii. [Importing into Eclipse](#importing)  
-iii. [Configuring Java in Eclipse](#configuring)
-iv. [Setting up CTRE Phoenix and navX-MXP in Eclipse](#phoenix)
+- [I. Cloning the Repo](#i-cloning-the-repo)
+- [II. Importing into Eclipse](#ii-importing-into-eclipse)
+- [III. Configuring Java in Eclipse](#iii-configuring-java-in-eclipse)
+- [IV. Setting up CTRE Phoenix and navX-MXP in Eclipse](#iv-setting-up-ctre-phoenix-and-navx-mxp-in-eclipse)
 
 <a name="cloning"></a>
 ## I. Cloning the Repo
@@ -99,7 +100,7 @@ It is essential that you include the `--recursive` flag, as the repository curre
 <a name="phoenix"></a>
 ## IV. Setting up CTRE Phoenix and navX-MXP in Eclipse
 
-In 2018, WPI developers removed CANTalonSRX, a motor controller class, and navX, a  class for the corresponding imu (inertial measurement unit) from WPILib and moved them back to their third party developers. Follow the instructions [here](Installing-NavX-and-CANTalonSRX.md) to install libraries for both.
+In 2018, WPI developers removed CANTalonSRX, a motor controller class, and navX, a  class for the corresponding imu (inertial measurement unit) from WPILib and moved them back to their third party developers. Follow the instructions [here](Installing-NavX-and-CANTalonSRX) to install libraries for both.
 
 
 

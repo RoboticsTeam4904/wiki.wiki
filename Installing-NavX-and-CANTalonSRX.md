@@ -1,14 +1,15 @@
 *Note: Commands prefixed with `$` should be copied/typed without that symbol. It only serves to show that the command should be run in a shell.*
 
 **Prerequisites** : Github account, git
+
 **Time Required:** 5 - 20 minutes, depending on internet speed
 
 ### Table of Contents
-i. [Setting up CTRE Phoenix in Eclipse](#phoenix)
-ii. [Setting up navX-MXP in Eclipse](#navX)
+- [I. Setting up CTRE Phoenix in Eclipse](#i-setting-up-ctre-phoenix-in-eclipse)
+- [II. Setting up navX-MXP in Eclipse](#ii-setting-up-navx-mxp-in-eclipse)
 
 <a name=phoenix></a>
-## IV. Setting up CTRE Phoenix in Eclipse
+## I. Setting up CTRE Phoenix in Eclipse
 
 In 2017, the TalonSRX motor controller, CANTalonSRX, was removed from WPILib and added to the CTRE Toolkit. In order to program the talons on the robot, you must install CTRE Phoenix.
 
@@ -24,7 +25,7 @@ In 2017, the TalonSRX motor controller, CANTalonSRX, was removed from WPILib and
 8. Hit `Apply and Close` to save your modified build paths.
 
 <a name=navx></a>
-## V. Setting up navX-MXP in Eclipse
+## II. Setting up navX-MXP in Eclipse
 
 In 2017, the source code of the navX, an imu (inertial measurement unit), was removed from WPILib and moved to KauaiLabs, which creates navXs. To program the navX or use code that mentions the navX, you need to install navX-MXP.
 
