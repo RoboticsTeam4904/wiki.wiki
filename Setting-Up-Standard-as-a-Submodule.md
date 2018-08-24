@@ -7,5 +7,5 @@
 4. Add these changes: `$ git add -A`.
 5. Commit and push as you regularly would.
 
-**NOTE:** _After adding submodules to a Git repository, you must clone future copies of it using the `--recursive` flag to the `git clone` command, or run `$ git submodule init && git submodule update` after cloning._
+**NOTE:** _After adding submodules to a Git repository, you must clone future copies of it using the `--recurse-submodules` flag to the `git clone` command, or run `$ git submodule init && git submodule update` after cloning._
 

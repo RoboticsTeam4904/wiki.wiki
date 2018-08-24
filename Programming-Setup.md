@@ -16,8 +16,8 @@
 1. Open `Terminal` (or any shell) on your computer.
 2. Use `cd` to navigate to the directory in which you'd like to make a copy of the repository.
 3. Clone the 2018-Code repo as follows: 
-```$ git clone https://github.com/RoboticsTeam4904/2018-Code.git --recursive```
-It is essential that you include the `--recursive` flag, as the repository currently contains a git submodule, which is a separate git repository in a git repository. Once it has finished cloning, you may import it into Eclipse.
+```$ git clone https://github.com/RoboticsTeam4904/2018-Code.git --recurse-submodules```
+It is essential that you include the `--recurse-submodules` flag, as the repository currently contains a git submodule, which is a separate git repository in a git repository. Once it has finished cloning, you may import it into Eclipse.
 
 <a name="importing"></a>
 ## II. Importing into Eclipse
