@@ -41,10 +41,11 @@ It is essential that you include the `--recurse-submodules` flag, as the reposit
 <a name="configuring"></a>
 ## III. Configuring Java in Eclipse
 
-1. In Eclipse, open the Eclipse preferences from the menu bar: Eclipse > Preferences...
-2. From the choices on the left, select Java > Build Path > Classpath Variables.
-3. In the right panel, you will need to configure your classpath variables. These are the links between the robot code, that works on every computer, and the specific installation of WPILib that you have on your computer. Put differently, since the code talks about WPILib, you need to tell Eclipse where to find WPILib, since it exists on your computer system rather than bundled with the yearly robot code. (As always feel free to ask another programming subteam member/leader if you want further explanation about this.)
-4. Using the `New...` button, add any of the entries below that you do not already see in the list. Important: you must replace `yourusername` in each of the entries below with your home folder name. If you don't know what this is, run the following command in your terminal: `$ echo $USER`
+1. Install the WPILib Plugin [here](https://github.com/RoboticsTeam4904/wiki/wiki/Installing-and-Updating-the-WPILib-Plugin)
+2. In Eclipse, open the Eclipse preferences from the menu bar: Eclipse > Preferences...
+3. From the choices on the left, select Java > Build Path > Classpath Variables.
+4. In the right panel, you will need to configure your classpath variables (most likely, they will already be configured). These are the links between the robot code, that works on every computer, and the specific installation of WPILib that you have on your computer. Put differently, since the code talks about WPILib, you need to tell Eclipse where to find WPILib, since it exists on your computer system rather than bundled with the yearly robot code. (As always feel free to ask another programming subteam member/leader if you want further explanation about this.)
+5. Using the `New...` button, add any of the entries below that you do not already see in the list. Important: you must replace `yourusername` in each of the entries below with your home folder name. If you don't know what this is, run the following command in your terminal: `$ echo $USER`
 	<table >
 		<tbody>
 			<tr>
