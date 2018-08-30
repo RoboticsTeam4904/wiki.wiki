@@ -5,23 +5,31 @@ FRC Team 4904 uses Git to manage its code workflow. To use Git effectively with 
 ### Table of Contents
 - [Git Essentials : Guide to using Git and Github on Team 4904](#git-essentials--guide-to-using-git-and-github-on-team-4904)
         - [Table of Contents](#table-of-contents)
-    - [I. What is Git?](#i-what-is-git)
-    - [II. What is Github?](#ii-what-is-github)
-    - [III. Commonly used Git Commands](#iii-commonly-used-git-commands)
-            - [Git Clone](#git-clone)
-            - [Git Status](#git-status)
-            - [Git Log](#git-log)
-            - [Git Checkout](#git-checkout)
-            - [Git Pull](#git-pull)
-            - [Git Add](#git-add)
-            - [Git Reset](#git-reset)
-            - [Git Commit](#git-commit)
-            - [Git Push](#git-push)
-    - [IV. Contribution Process](#iv-contribution-process)
+    - [Installing Git](#installing-git)
+    - [What is Git?](#what-is-git)
+    - [What is Github?](#what-is-github)
+    - [Commonly used Git Commands](#commonly-used-git-commands)
+        - [Git Clone](#git-clone)
+        - [Git Status](#git-status)
+        - [Git Log](#git-log)
+        - [Git Checkout](#git-checkout)
+        - [Git Pull](#git-pull)
+        - [Git Add](#git-add)
+        - [Git Reset](#git-reset)
+        - [Git Commit](#git-commit)
+        - [Git Push](#git-push)
+    - [Contribution Process](#contribution-process)
             - [Later Steps](#later-steps)
 
+
+<a name="installation"></a>
+## Installing Git
+
+1. Make sure you have [homebrew](https://brew.sh/) installed.
+2. Run the following command : `$ brew install git`
+
 <a name="explanation"></a>
-## I. What is Git?
+## What is Git?
 
 Git is a Version Control System (VCS). What this means is that Git records multiple versions of your code. This way, other people that want to collaborate can **clone** a version of your code, **push** their changes on Git, and then you can **pull** their changes into your code. The previous versions of your codebase are stored in git as well. More specific details of contributing to Team 4904 code is [here](#IV.-Contribution-Process). Two important, commonly used features of git are branches, merges, and submodules. 
 
@@ -32,7 +40,7 @@ Merges are quite self-explanatory. A merge of branch A into branch B puts all of
 Finally, we use submodules, which are git repositories inside of git repositories for reusable code because they are included in many other repositories. This includes the entire standard library for robot code, LogKitten (the logger), and some vision code. Git allows you to concurrently update both the submodule and the encompassing repos if setup [correctly](#Git-Clone).
 
 <a name="features"></a>
-## II. What is Github?
+## What is Github?
 
 Github is free git repository web hosting service. Team 4904 uses Github to publish our code publicly. Because of FRC policy that mandates that you can only use premade code that is publicly made available, all of our Github repositories are public. We use many features of Github, including organizations, pull requests, and wikis (what you're reading right now).
 
@@ -47,11 +55,11 @@ When you create a pull request, you should request a review of your pull request
 Finally, we use Github Wikis to create guides and present research. For example, our wiki has instructions on how to setup eclipse and java on your computer. The writing you are reading now is part of the wiki as well!
 
 <a name="common-commands"></a>
-## III. Commonly used Git Commands
+## Commonly used Git Commands
 
 Here are some commonly used Git commands and how to use them.
 
-#### Git Clone
+### Git Clone
 
 Git Clone creates a copy of a remote repository in the directory you run it in. It is recommended to use it with the `--recurse-submodules` flag to clone all submodules (git repos in git repos) as submodules, not as normal directories (with no git history, other git features). Checkout the official documentation [here](https://git-scm.com/docs/git-clone).
 
@@ -65,7 +73,7 @@ Example:
 
 The example clones Team 4904's 2018 Robot Code onto your computer.
 
-#### Git Status
+### Git Status
 
 Git Status informs you of edited files that you can stage for a commit. It also lets you know which files you have already staged for a commit (in case you want to reset them with [git reset](#git-reset)). Checkout the official documentation [here](https://git-scm.com/docs/git-status).
 
@@ -73,7 +81,7 @@ Usage:
 
     git status
 
-#### Git Log
+### Git Log
 
 Git Log shows you information about prior commits to a branch on a Git repo. It shows the commit hash (which can be used to go back to an older commit), the commit message, the author of the commit, and the date of the commit. Checkout the official documentation [here](https://git-scm.com/docs/git-log). 
 
@@ -81,7 +89,7 @@ Usage:
 
     git log
 
-#### Git Checkout
+### Git Checkout
 
 Git Checkout allows you to : (a) switch/create a branch of a repo, (b) go back to a version of the repo after a certain commit, (c) replace/add a file from another branch to the current branch. Checkout 😁 the official documentation [here](https://git-scm.com/docs/git-checkout)
 
@@ -107,7 +115,7 @@ Example:
 
 This replaces my current `Robot.java` with the one from the master branch.
 
-#### Git Pull
+### Git Pull
 
 Git Pull updates the local version of your repository (the code on your computer) with the version of the repository on Github. With Git Pull, if someone else edits the repository you are working on, you can pull their changes into your repository. Unfortunately, if the latest code edits the same lines of code that you are editing, you will be faced with a merge conflict. Now you must manually accept the changes that you want to keep (your code or the remote code), and then push that to Github. Checkout the official documentation [here](https://git-scm.com/docs/git-pull)
 
@@ -115,7 +123,7 @@ Usage:
 
     git pull
 
-#### Git Add 
+### Git Add 
 
 Once you are ready to commit code changes to Github, you must add the files to stage them for a commit. If you want to stage all edited files, add the `-A` flag to the following command. Checkout the official documentation [here](https://git-scm.com/docs/git-add).
 
@@ -129,7 +137,7 @@ Example:
 
 This adds all edited file in the current directory (represented by `.`) to the commit. 
 
-#### Git Reset
+### Git Reset
 
 Git reset can be used to: (a) remove files staged for a commit, (b) reset your local repository to an older commit. Checkout the official documentation [here](https://git-scm.com/docs/git-reset).
 
@@ -151,7 +159,7 @@ Example:
 
 This deletes all of your current changes and reverts back to the latest commit.
 
-#### Git Commit
+### Git Commit
 
 Once you have staged the right files for a commit you can create the commit using the `git commit` command. On Team 4904, it is **mandatory** that you always add a `commit message` to your commits so people understand your changes. You can do so by adding the `-m` flag in the command (as shown in usage).
 
@@ -159,7 +167,7 @@ Usage:
 
     git commit -m "<message>"
 
-#### Git Push
+### Git Push
 
 Finally, after creating a commit, you need to push it to Github, where our code is hosted, so that other programmers can use it. This is done with the `git push` command. Checkout the official documentation [here](https://git-scm.com/docs/git-push).
 
@@ -168,7 +176,7 @@ Usage:
     git push
 
 <a name="contribution"></a>
-## IV. Contribution Process
+## Contribution Process
 
 Once you are part of the Robotics Team 4904 Github organization, contributing to one of our Github repositories is easy thanks to git. Follow these steps.
 
@@ -176,7 +184,7 @@ Once you are part of the Robotics Team 4904 Github organization, contributing to
 2. Edit code on the right **branch**. All code edits must be made on non-master branches, and then pull requested into master once finished. This is to ensure that only working code is pushed to master. To go to the branch you want to make changes on, run : `$ git checkout <branch name>`. If the branch does not exist yet, add the `-b` flag to the command.
 3. Once you have finished editing your code, you must add your edited files to a **commit**, which records the changes that you made to the repository. Once you push a commit to Github, other people on the team can pull your commit and make changes on top of it. To add files to your commit, run `$ git add <file name>` to add an individual file. If you want to add all edited files, add the `-A` flag to the command. Run `$ git status` if you need to check which files you are adding to the commit.
 4. After adding your edited files to a commit, you must make the commit by running `$ git commit -m "<message>"`. The `-m` flag allows you to add a commit message to your commit describing the changes you are making. On Team 4904, commit messages are **mandatory**, because others cannot easily know what you are adding to the codebase without a helpful commit message.
-5. Finally, you must push your changes to the Github respository you cloned. To do so, run `$ git push`, you will be prompted for your Github username and password (if you want to avoid doing this everytime you push, checkout [this](https://help.github.com/articles/checking-for-existing-ssh-keys/#platform-mac) or [this](https://help.github.com/articles/caching-your-github-password-in-git/)). 
+5. Finally, you must push your changes to the Github respository you cloned. To do so, run `$ git push`, you will be prompted for your Github username and password (prompts only for first push). 
 
 #### Later Steps
 
