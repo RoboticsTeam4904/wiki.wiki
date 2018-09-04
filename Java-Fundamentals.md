@@ -1,8 +1,8 @@
 # Java Fundamentals: Java Concepts for FRC
  
-### Table of Contents 
+## Table of Contents 
 - [Java Fundamentals: Java Concepts for FRC](#java-fundamentals-java-concepts-for-frc)
-        - [Table of Contents](#table-of-contents)
+    - [Table of Contents](#table-of-contents)
     - [Java Intro](#java-intro)
     - [Syntax](#syntax)
     - [Variables](#variables)
@@ -25,7 +25,7 @@
 
 ## Java Intro
 
-Team 4904 uses Java with the programming library, WPILib, to program robots for FRC competitions. Checkout the guide for WPILib [here](WPILib-Basics). Java is an compiled, object oriented language distributed by Oracle. This guide was made to explain several commonly used features of Java for FRC programming on Team 4904.
+Team 4904 uses Java with the programming library, WPILib, to program robots for FRC competitions. Checkout the guide for WPILib [here](WPILib-Basics). Java is an compiled, object oriented language distributed by Oracle. This guide was made to explain several commonly used features of Java for FRC programming on Team 4904. Feel free to scan through it to understand or review Java concepts.
 
 Install the Java 8 JDK (Java Developer Kit) by running:
 
