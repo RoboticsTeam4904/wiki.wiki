@@ -2,9 +2,9 @@
 
 FRC Team 4904 uses Git to manage its code workflow. To use Git effectively with Github on the team, you need to understand a couple useful features of git. This tutorial will explain what git and Github are, some common commands to use with them.
 
-### Table of Contents
+## Table of Contents
 - [Git Essentials : Guide to using Git and Github on Team 4904](#git-essentials--guide-to-using-git-and-github-on-team-4904)
-        - [Table of Contents](#table-of-contents)
+    - [Table of Contents](#table-of-contents)
     - [Installing Git](#installing-git)
     - [What is Git?](#what-is-git)
     - [What is Github?](#what-is-github)
