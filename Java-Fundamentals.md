@@ -25,7 +25,7 @@
 
 ## Java Intro
 
-Team 4904 uses Java with the programming library, WPILib, to program robots for FRC competitions. Checkout the guide for WPILib [here](WPILib-Basics). Java is an compiled, object oriented language distributed by Oracle. 
+Team 4904 uses Java with the programming library, WPILib, to program robots for FRC competitions. Checkout the guide for WPILib [here](WPILib-Basics). Java is an compiled, object oriented language distributed by Oracle. This guide was made to explain several commonly used features of Java for FRC programming on Team 4904.
 
 Install the Java 8 JDK (Java Developer Kit) by running:
 
