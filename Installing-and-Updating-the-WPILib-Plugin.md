@@ -18,10 +18,10 @@
 11. Verify that the installation was successful by checking for the WPILib menu in the menu bar—if you see it, then the installation succeeded and you should proceed to step 13. Otherwise, try the installation procedure from step 2 again (and escalate to a senior programming member if this occurs more than once).
 ![WPILib in the Menu Bar](images/wpilib-in-menu-bar.png)
 13. Finally, configure your installation: Select from the system menu bar: `Eclipse → Preferences` [ or press **&#8984;&comma;** ].
+* In the left-hand list, you should see an item called "WPILib Preferences". Click on it.
+* In the `Team Number` field, type `4904`. Leave all other preferences the same.
+* Click `Apply` in the bottom right corner, and then `OK` beneath it. 
 ![WPILib Preferences in Eclipse](images/wpilib-preferences.png)
-14. In the left-hand list, you should see an item called "WPILib Preferences". Click on it.
-15. In the `Team Number` field, type `4904`. Leave all other preferences the same.
-16. Click `Apply` in the bottom right corner, and then `OK` beneath it.
 
 ***You're all done!***
 
