@@ -36,7 +36,7 @@ It is essential that you include the `--recurse-submodules` flag, as the reposit
 * When presented with a new window, click `Browse` and navigate to the folder of the cloned repo. Click `Open`.
 * Below, click the checkbox of the repo, and click `Finish`. Then, select it and hit `Next`.
 * Select `Import existing Eclipse projects`. Again, hit `Next` and `Finish`. You should see the project on the lefthand panel of the window, under `Package Explorer`.
-12. Click the disclosure triangle next to the repo's name in the `Package Explorer` to reveal its contents, and then do that same with `src` to show all of the robot code's packages.
+9. Click the disclosure triangle next to the repo's name in the `Package Explorer` to reveal its contents, and then do that same with `src` to show all of the robot code's packages.
 ![Package explorer](http://roboticsteam4904.github.io/wiki/images/onboarding/package_explorer.png)
 
 <a name="configuring"></a>
