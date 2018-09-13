@@ -32,10 +32,11 @@ It is essential that you include the `--recurse-submodules` flag, as the reposit
 6. In the popup window, select from the menu `Git` and then `Projects from Git`. Click `Next`.
 ![Projects from git](http://roboticsteam4904.github.io/wiki/images/onboarding/projects_from_git.png)
 7. Choose `Existing local repository` and click `Next`.
-8. Select `Add` if 2016-Code does not appear from the list.
-9. When presented with a new window, click `Browse` and navigate to the folder of the cloned repo. Click `Open`.
-10. Below, click the checkbox of the repo, and click `Finish`. You should see the project on the lefthand panel of the window, under `Package Explorer`.
-11. Click the disclosure triangle next to the repo's name in the `Package Explorer` to reveal its contents, and then do that same with `src` to show all of the robot code's packages.
+8. Select `Add` if the repository does not appear from the list.
+* When presented with a new window, click `Browse` and navigate to the folder of the cloned repo. Click `Open`.
+* Below, click the checkbox of the repo, and click `Finish`. Then, select it and hit `Next`.
+* Select `Import existing Eclipse projects`. Again, hit `Next` and `Finish`. You should see the project on the lefthand panel of the window, under `Package Explorer`.
+12. Click the disclosure triangle next to the repo's name in the `Package Explorer` to reveal its contents, and then do that same with `src` to show all of the robot code's packages.
 ![Package explorer](http://roboticsteam4904.github.io/wiki/images/onboarding/package_explorer.png)
 
 <a name="configuring"></a>
