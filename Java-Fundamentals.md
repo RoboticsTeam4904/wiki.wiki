@@ -297,7 +297,7 @@ The synchronized and volatile keywords aren't used very often in FRC programming
 
 Check out [Coding Bat](https://codingbat.com/java) for cool puzzles in java. Check out the different problems and find a difficulty that's right for you (hopefully a little beyond what you're familiar with).
 
-Try using an object oriented structure to represent any system of your choice! Maybe model traffic (encode roads, cars, drivers, etc.) or club schedules for different students and see if you can simulate them. Do show us what you end up coding!
+Try using an object oriented structure to represent any system of your choice! Maybe model traffic (encode roads, cars, drivers, etc.) or club schedules for different students and see if you can simulate them. Make sure to restrict information and methods to be visible only to classes that should be able to see them, and experiment with different inheritances and other features of Java. Do show us what you end up coding!
 
 
 
