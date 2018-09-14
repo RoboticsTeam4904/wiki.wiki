@@ -19,7 +19,7 @@ In 2017, the TalonSRX motor controller, CANTalonSRX, was removed from WPILib and
 4. Move the CTRE Phoenix Java directory into your WPILib user directory by running the command below. Replace the `<versionnumber>` with the version number of the CTRE Phoenix you installed (5.7.1.0 as of September 2018) : `cp -r CTRE_Phoenix_FRCLibs_NON-WINDOWS_v<versionnumber>/java ~/wpilib/user`
 5. To make eclipse recognize the library, you need to add it to your project buildpath. To do this, right click on one of your eclipse projects, select `Build Path --> Configure Build Path`.
 ![ `Build Path --> Configure Build Path`](images/cantalon/configurebp.png)
-6. Select `Add External JARS`, navigate to your `~/wpilib/user/java/lib/` directory, and select `CTRE_Phoenix.jar`. 
+6. Navigate to the `Libraries` tab. Select `Add External JARS`, navigate to your `~/wpilib/user/java/lib/` directory, and select `CTRE_Phoenix.jar`. 
 ![ CTRE_Phoenix.jar](images/cantalon/openingjar.png)
 7. Add the `CTRE_Phoenix_sources.jar` with the same process described in step 6.
 8. Hit `Apply and Close` to save your modified build paths.
