@@ -22,6 +22,7 @@
                 - [Final](#final)
                 - [Abstract](#abstract)
                 - [Synchronized and Volatile](#synchronized-and-volatile)
+    - [Challenges and Practice](#challenges-and-practice)
 
 ## Java Intro
 
@@ -290,5 +291,13 @@ Example:
 ##### Synchronized and Volatile
 
 The synchronized and volatile keywords aren't used very often in FRC programming. If you want to learn more about them, checkout these resources. [Synchronized](https://www.geeksforgeeks.org/synchronized-in-java/). [Volatile](https://www.geeksforgeeks.org/volatile-keyword-in-java/)
+
+
+## Challenges and Practice
+
+Check out [Coding Bat](https://codingbat.com/java) for cool puzzles in java. Check out the different problems and find a difficulty that's right for you (hopefully a little beyond what you're familiar with). Also this could be cool: [Top Coder Problems](https://community.topcoder.com/tc?module=ProblemArchive).
+
+Try using an object oriented structure to represent any system of your choice! Maybe model traffic (encode roads, cars, drivers, etc.) or club schedules for different students and see if you can simulate them. Make sure to restrict information and methods to be visible only to classes that should be able to see them, and experiment with different inheritances and other features of Java. Do show us what you end up coding!
+
 
 
