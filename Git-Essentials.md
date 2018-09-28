@@ -5,7 +5,7 @@ FRC Team 4904 uses Git to manage its code workflow. To use Git effectively with 
 ## Table of Contents
 - [Git Essentials : Guide to using Git and Github on Team 4904](#git-essentials--guide-to-using-git-and-github-on-team-4904)
     - [Table of Contents](#table-of-contents)
-    - [Installing Git](#installing-git)
+    - [Setting up Git and Github](#setting-up-git-and-github)
     - [What is Git?](#what-is-git)
     - [What is Github?](#what-is-github)
     - [Commonly used Git Commands](#commonly-used-git-commands)
@@ -23,10 +23,16 @@ FRC Team 4904 uses Git to manage its code workflow. To use Git effectively with 
 
 
 <a name="installation"></a>
-## Installing Git
+## Setting up Git and Github
 
 1. Make sure you have [homebrew](https://brew.sh/) installed.
 2. Run the following command : `$ brew install git`
+3. Set your Git username (it is used to identify who commits what): `git config --global user.name "<Your_Username>"`
+4. Make sure it is correctly set with : `git config --global user.name`
+5. Set your Git email address, it should be the same as the email you used to create your Github account (so your commits get attributed to you on Github) : `git config --global user.email "<your_email_address@something>"`
+6. Make sure it is correctly set with : `git config --global user.email`
+
+> **Note**: The `<Your_Username>` and `<your_email_address@something>` should be replaced with your username and email address. Do not include the `<>`.
 
 <a name="explanation"></a>
 ## What is Git?
