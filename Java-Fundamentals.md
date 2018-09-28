@@ -36,7 +36,7 @@ You can now program in Java!
 
 ## Syntax
 
-Java syntax is very similar that of other programming languages. Every line is ended with a semicolon, which lets the compiler know that a declaration is complete. To create [functions](#Functions) and [classes](#Classes), the [modifier](#Modifiers), name, and inputs must be present, along with curly braces to signify the beginning of the command. More in depth syntax is mentioned in each section.
+Java syntax is very similar that of other programming languages. Every line is ended with a semicolon, which lets the compiler know that a declaration is complete. To create [methods](#Methods) and [classes](#Classes), the [modifier](#Modifiers), name, and inputs must be present, along with curly braces to signify the beginning of the command. More in depth syntax is mentioned in each section.
 
 ## Variables
 
@@ -278,7 +278,7 @@ The final keyword does what it sounds like it does: it prevents the rest of the 
 
 The abstract keyword applies differently to classes and methods.
 
-Abstract classes cannot be instantiated. They can, however, be subclassed. They also may or may not have abstract methods. This means that they are usually used to create a framework for a commonly used class type. A good example is the `Command` class in WPILib. Abstract classes are very similar to [Interfaces](#Inheiritance-and-Interfaces), but unlike interfaces, can have non-static and non-final fields, and have public, private or protected methods. In interfaces, all fields are static and final, and all methods are public.
+Abstract classes cannot be instantiated. They can, however, be subclassed. They also may or may not have abstract methods. This means that they are usually used to create a framework for a commonly used class type. A good example is the `Command` class in WPILib. Abstract classes are very similar to [Interfaces](#Interfaces), but unlike interfaces, can have non-static and non-final fields, and have public, private or protected methods. In interfaces, all fields are static and final, and all methods are public.
 
 Abstract methods are methods that are declared, but not defined. They must be in an abstract class.
 
