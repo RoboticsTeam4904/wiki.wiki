@@ -1,6 +1,6 @@
 # WPILib Basics: Using WPILib for Robot Code
 
-WPILib is the official robotics software library for FRC. On Team 4904, we use WPILib for most robot related code, except for computer vision. Additionally, we have created higher level classes that extend and implement WPILib classes, making them easier to use. We use WPILib with Java, so if you need a refresher on Java, checkout [this](Java-Fundamentals) before you continue. Feel free to checkout as much or as little as you need to gain a further understanding of WPILib.
+WPILib is the official robotics software library for FRC. On Team 4904, we use WPILib for most robot related code, except for computer vision. Additionally, we have created higher level classes that extend and implement WPILib classes, making them easier to use. We use WPILib with Java, so if you need a refresher on Java, check out [this](Java-Fundamentals) before you continue. Feel free to check out as much or as little as you need to gain a further understanding of WPILib.
 
 > **Note**: Even though they are mentioned as motors in this guide just for simplicity's sake, we are using motor controllers to set motor speeds.
 
@@ -32,7 +32,7 @@ WPILib is the official robotics software library for FRC. On Team 4904, we use W
 
 ## Important Classes
 
-There are a couple important classes that we use directly from WPILib. The most commonly used are Command, CommandGroup, Solenoids, and Subsystems.
+There are a couple of important classes that we use directly from WPILib. The most commonly used are Command, CommandGroup, Solenoids, and Subsystems.
 
 ### Command
 
@@ -58,17 +58,17 @@ As you can guess, the `Command` class is used to create commands to move parts o
         }
     }
 
-In this example, `IndexerGrabberSet` is a class that extends the `Command` class, so it inheirits the features of Command. In the constructor, it is given a boolean `clasped`, which specifies whether or not the Indexer should be clasped or not. The constructor invokes the constructor of the `Command` class, which gives the command a name. All Commands must be given names for debugging purposes. The `Command` then `requires` `RobotMap.Component.rollyBOI.grabber`, a subsystem. This interrupts all other processes using parts of the subsystem, and then runs. `requires` is typically used with commands, because many commands cannot be run with other commands (motors can break is subsystems aren't required). Finally, the inputted boolean is set to the variable in the class.
+In this example, `IndexerGrabberSet` is a class that extends the `Command` class, so it inherits the features of Command. In the constructor, it is given a boolean `clasped`, which specifies whether or not the Indexer should be clasped or not. The constructor invokes the constructor of the `Command` class, which gives the command a name. All Commands must be given names for debugging purposes. The `Command` then `requires` `RobotMap.Component.rollyBOI.grabber`, a subsystem. This interrupts all other processes using parts of the subsystem and then runs. `requires` is typically used with commands, because many commands cannot be run with other commands (motors can break is subsystems aren't required). Finally, the inputted boolean is set to the variable in the class.
 
 `IndexerGrabberSet` then overrides the `initialize` and `isFinished` methods of `Command`. These are two of the five essential methods of the `Command`.
 
 #### initialize
 
-The code inside the `initialize` method is run when command is initialized. In `IndexerGrabberSet`, the `grabber` piston is set to the `clasped` position. 
+The code inside the `initialize` method is run when the command is initialized. In `IndexerGrabberSet`, the `grabber` piston is set to the `clasped` position. 
 
 #### execute
 
-Code inside the `execute` method is continuously run until the the command is interrupted or finishes. It is not overridden in `IndexerGrabberSet`, so nothing is repeatedly done with this command.
+Code inside the `execute` method is continuously run until the command is interrupted or finishes. It is not overridden in `IndexerGrabberSet`, so nothing is repeatedly done with this command.
 
 #### isFinished
 
@@ -99,16 +99,16 @@ All of the action of a `CommandGroup` goes on in the constructor. Like [Commands
 
 #### addParallel
 
-When commands are instaniated with the `addParallel` method, subsequent commands are started simultaneously, even if the command created has not finished. This is used when it is ok to run two commands at the same time. In `FloorioOuttake`, we can set the state of the piston and wait for a bit at the same time, because they don't conflict with each other and so we can ensure that the third command runs after set amount of time after the start of the first command.
+When commands are instantiated with the `addParallel` method, subsequent commands are started simultaneously, even if the command created has not finished. This is used when it is ok to run two commands at the same time. In `FloorioOuttake`, we can set the state of the piston and wait for a bit at the same time, because they don't conflict with each other and so we can ensure that the third command runs after a set amount of time after the start of the first command.
 
 #### addSequential
 
-`addSequential` does the opposite of `addParallel`. When commands are instaniated with the `addSequential` method, subsequent commands are started when the created command ends. This is used when we want one command to be executed after the other one finishes, often times because the commands utilize the same [subsystem](#subsystems). In `FloorioOuttake`, we don't want the motor to be set to the speed specified while the `waitCommand` is running, because then we aren't waiting for anything. To ensure that we are waiting for a set amount of time, the `waitCommand` is instantiated with `addSequential`, so the motor is set after the `waitCommand` ends.
+`addSequential` does the opposite of `addParallel`. When commands are instantiated with the `addSequential` method, subsequent commands are started when the created command ends. This is used when we want one command to be executed after the other one finishes, oftentimes because the commands utilize the same [subsystem](#subsystems). In `FloorioOuttake`, we don't want the motor to be set to the speed specified while the `waitCommand` is running, because then we aren't waiting for anything. To ensure that we are waiting for a set amount of time, the `waitCommand` is instantiated with `addSequential`, so the motor is set after the `waitCommand` ends.
 
 
 ### Subsystems
 
-Subsystems represent major parts of the Robot. Examples include a robot claw, or drivetrain.
+Subsystems represent major parts of the Robot. Examples include a robot claw or drivetrain.
 
 A good example is the `Floorio` class from FIRST Steamworks.
 
@@ -134,16 +134,16 @@ A good example is the `Floorio` class from FIRST Steamworks.
         }
     }
 
-The subsystem contains all important information about the component, in this case, the `Motor roller`, the `DoubleSolenoid piston` , and some constants. 
+The subsystem contains all important information about the component, in this case, the `Motor roller`, the `DoubleSolenoid piston`, and some constants. 
 
-The most important part of the subsystem is the `initDefaultCommand` method, which runs on the instantion of subsystem. Using the `SetDefaultCommand` method, we can set the default command of the subsystem, which is what it does when no other [Command](#Command) requires it. In the case of `Floorio`, the default command is `FloorioTransport`, which sets `Floorio` to a certain position. All in all, use the `Subsystem` class to encapsulate motors, solenoids, etc. that make up a major part of the robot.
+The most important part of the subsystem is the `initDefaultCommand` method, which runs on the instantiation of the subsystem. Using the `SetDefaultCommand` method, we can set the default command of the subsystem, which is what it does when no other [Command](#Command) requires it. In the case of `Floorio`, the default command is `FloorioTransport`, which sets `Floorio` to a certain position. All in all, use the `Subsystem` class to encapsulate motors, solenoids, etc. that make up a major part of the robot.
 
 <a name=important-files></a>
 ## Important Files
 
 ### RobotMap
 
-As the name implies, RobotMap is where physical ports for motors, solenoids, etc. get mapped to our coderepresentations of them. We use these code versions of motors to instantiate the [Subsystems](#Subsystems) that we have created, and use them for commands that we use them with. Once we understand how to create [motors](#Motors) and [solenoids](#Solenoids), RobotMap should make more sense. Checkout one of our RobotMaps from a previous year [here](https://github.com/RoboticsTeam4904/2017-Code/blob/master/src/org/usfirst/frc4904/robot/RobotMap.java).
+As the name implies, RobotMap is where physical ports for motors, solenoids, etc. get mapped to our code representations of them. We use these code versions of motors to instantiate the [Subsystems](#Subsystems) that we have created, and use them for commands that we use them with. Once we understand how to create [motors](#Motors) and [solenoids](#Solenoids), RobotMap should make more sense. Checkout one of our RobotMaps from a previous year [here](https://github.com/RoboticsTeam4904/2017-Code/blob/master/src/org/usfirst/frc4904/robot/RobotMap.java).
 
 ### Robot
 
@@ -158,19 +158,19 @@ In `Robot` we:
 
 ### Nathan Gain
 
-The `Nathan Gain` class is where all the xbox bindings for the Driver are stated. This allows the Driver to just push a button and move the robot, or change gear (using the solenoid). We also configure the driving scheme the driver wants.
+The `Nathan Gain` class is where all the Xbox bindings for the Driver are stated. This allows the Driver to just push a button and move the robot, or change gear (using the solenoid). We also configure the driving scheme the driver wants.
 
 > **Note**: The class is named after the first Driver of the team's robot
 
-The most important part of the class is the `bindCommands` method, which binds commands in our codebase to buttons and sticks on the xbox. Checkout 2018's Driver code [here](https://github.com/RoboticsTeam4904/2017-Code/blob/master/src/org/usfirst/frc4904/robot/humaninterface/drivers/NathanGain.java).
+The most important part of the class is the `bindCommands` method, which binds commands in our codebase to buttons and sticks on the Xbox. Checkout 2018's Driver code [here](https://github.com/RoboticsTeam4904/2017-Code/blob/master/src/org/usfirst/frc4904/robot/humaninterface/drivers/NathanGain.java).
 
 ### Default Operator
 
-The `DefaultOperator` class has a similar function to the `Driver` class. In `DefaultOperator`, we bind commands to the operator's joystick. These commands relate to the mechanisms on our robot. For example, in 2018, the operator controlled the movement of the robot's arm. Checkout 2018's Default Operator code [here](https://github.com/RoboticsTeam4904/2017-Code/blob/master/src/org/usfirst/frc4904/robot/humaninterface/operators/DefaultOperator.java).
+The `DefaultOperator` class has a similar function to the `Driver` class. In `DefaultOperator`, we bind commands to the operator's joystick. These commands relate to the mechanisms on our robot. For example, in 2018, the operator controlled the movement of the robot's arm. Check out 2018's Default Operator code [here](https://github.com/RoboticsTeam4904/2017-Code/blob/master/src/org/usfirst/frc4904/robot/humaninterface/operators/DefaultOperator.java).
 
 ## Standard
 
-The 4904 Standard library contains all of our multi-year (reusable) code. The code in Standard is very game independent, and contains code for different types of motors, subsystems, sensors, etc.
+The 4904 Standard library contains all of our multi-year (reusable) code. The code in Standard is very game independent and contains code for different types of motors, subsystems, sensors, etc.
 
 ### Motors
 
@@ -200,11 +200,11 @@ Then, in the `RobotMap` method, the `PCMPort` can create a solenoid and can be a
 
     Component.rollyBOIGrabber = new RollyBOI.Grabber(Port.Pneumatics.rollyBOIGrabber.buildDoubleSolenoid());
 
-The `PCMPort` class has a method called `buildDoubleSolenoid`, which creates a `DoubleSolenoid` from the port. This `DoubleSolenoid` is then used to create a grabber, and is assigned to a variable.
+The `PCMPort` class has a method called `buildDoubleSolenoid`, which creates a `DoubleSolenoid` from the port. This `DoubleSolenoid` is then used to create a grabber and is assigned to a variable.
 
 ### CANEncoder
 
-An encoder tracks the movement of motors. There are two types of encoders, absolute and incremental encoders. We use incremental encoders, because they can be used to track position, speed, and acceleration of motors. Instantiating an encoder is similar to creating a motor. Usually, encoders are instantiated with a name and a port id, as shown.
+An encoder tracks the movement of motors. There are two types of encoders, absolute and incremental encoders. We use incremental encoders because they can be used to track the position, speed, and acceleration of motors. Instantiating an encoder is similar to creating a motor. Usually, encoders are instantiated with a name and a port id, as shown.
 
     CANEncoder armEncoder = new CANEncoder("ArmEncoder", Port.CAN.armEncoderPort)
 
@@ -216,11 +216,11 @@ Depending on the drivetrain that design creates, we create different code repres
 
     Component.chassis = new TankDriveShifting("2018-Chassis", Component.leftWheel, Component.rightWheel, Component.shifter);
 
-Like other Subsystems, it is instaniated with a name so we can keep track of it while debugging. We also need to give it two `Motor`s, and a `SolenoidShifters` instance, which is a solenoid that is used in the drivetrain. 
+Like other Subsystems, it is instantiated with a name so we can keep track of it while debugging. We also need to give it two `Motor`s, and a `SolenoidShifters` instance, which is a solenoid that is used in the drivetrain. 
 
 ## Challenges
 
 Congratulations! You now know how to use many of the essential classes of WPILib. If you have any questions, feel free to reach out to any experienced programming members, or discuss it with your friends.
 
- To test your knowledge, you can checkout code from previous year and try to understand what is happening, and if you're in the mood, add some documentation! ([2017-Code](https://github.com/RoboticsTeam4904/2017-Code), [2018-Code](https://github.com/RoboticsTeam4904/2018-Code)) You can also delve deeper into WPILib by checking out their source code, because it goes into more depth than we did here. 
+ To test your knowledge, you can check out code from the previous year and try to understand what is happening, and if you're in the mood, add some documentation! ([2017-Code](https://github.com/RoboticsTeam4904/2017-Code), [2018-Code](https://github.com/RoboticsTeam4904/2018-Code)) You can also delve deeper into WPILib by checking out their source code because it goes into more depth than we did here. 
 
