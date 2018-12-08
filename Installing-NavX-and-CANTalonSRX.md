@@ -29,7 +29,7 @@ In 2017, the TalonSRX motor controller, CANTalonSRX, was removed from WPILib and
 
 In 2017, the source code of the navX, an imu (inertial measurement unit), was removed from WPILib and moved to KauaiLabs, which creates navXs. To program the navX or use code that mentions the navX, you need to install navX-MXP.
 
-1. Navigate the navX-MXP install page [here](https://www.pdocs.kauailabs.com/navx-mxp/software/roborio-libraries/java/) ![ navX site](images/navx/navXPage.png)
+1. Navigate the navX-MXP install page [here](https://pdocs.kauailabs.com/navx-mxp/software/roborio-libraries/java/) ![ navX site](images/navx/navXPage.png)
 2. Click on the cross platform library package to download navX code for Mac (the highlighted link below). ![ navX Download Link](images/navx/navXLink.png)
 3. Extract the .zip file.
 4. Move the contents of `navx-mxp-libs/roborio/java` to your WPILib java user directory with the following command. This way, all of your imported libraries are in the same place. `cp -r ~/Downloads/navx-mxp-libs/roborio/java ~/wpilib/user/`
