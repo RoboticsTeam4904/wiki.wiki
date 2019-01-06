@@ -14,6 +14,6 @@ In 2017, the TalonSRX motor controller, CANTalonSRX, was removed from WPILib and
 5. Open up VSCode, open up your project, and right click `build.gradle`. Then, click `Manage Vendor Libraries`.
 ![ Libraries ](images/cantalon2019/libraries.png).
 6. Click `Install New Libraries`. Then, select `CTRE-Pheonix`, then click `OK`.
-![ Hit OK ] (images/cantalon2019/verify-6.png)
+![ Hit OK ](images/cantalon2019/verify-6.png)
 
 Congratulations, you have installed Cantalon for WPILib in your project!
