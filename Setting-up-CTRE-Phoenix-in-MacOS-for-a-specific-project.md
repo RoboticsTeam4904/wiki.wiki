@@ -2,7 +2,7 @@
 
 **Time Required:** ~ 5 minutes, depending on internet speed
 
-## Setting up CTRE Phoenix in VSCode for MacOS for a specific project.
+## Setting up CTRE Phoenix in MacOS for a specific project.
 
 In 2017, the TalonSRX motor controller, CANTalonSRX, was removed from WPILib and added to the CTRE Toolkit. In 2019, the installation method changed for VSCode. In order to program the talons on the robot, you must install CTRE Phoenix.
 
