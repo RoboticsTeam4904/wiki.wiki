@@ -10,7 +10,7 @@
         - [Fields](#fields)
         - [Constructors and Instances](#constructors-and-instances)
         - [Methods](#methods)
-        - [Inheiritance](#inheiritance)
+        - [Inheritance](#inheritance)
         - [Interfaces](#interfaces)
         - [Modifiers](#modifiers)
             - [Access Modifiers](#access-modifiers)
@@ -145,9 +145,9 @@ General Form:
         return val;
     }
 
-### Inheiritance
+### Inheritance
 
-In Java, classes can be subclasses of other classes, called superclasses. Subclasses inheirit the fields, methods, and constructors of their superclass. This way, you don't need to rewrite code for two similar classes. In Java, every class can only have one superclass (try thinking about why this is). Using the Point example, let's say we want to create a class called `ThreeDPoint`, to represent 3D points. Since 3D points are just 2D points with another dimension, we can make `ThreeDPoint` a subclass of `Point`. We can also use a similar constructor to the one in `Point`.
+In Java, classes can be subclasses of other classes, called superclasses. Subclasses inherit the fields, methods, and constructors of their superclass. This way, you don't need to rewrite code for two similar classes. In Java, every class can only have one superclass (try thinking about why this is). Using the Point example, let's say we want to create a class called `ThreeDPoint`, to represent 3D points. Since 3D points are just 2D points with another dimension, we can make `ThreeDPoint` a subclass of `Point`. We can also use a similar constructor to the one in `Point`.
 
     public class ThreeDPoint extends Point {
         public double z;
