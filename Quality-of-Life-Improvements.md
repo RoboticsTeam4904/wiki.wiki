@@ -45,17 +45,40 @@ If this is something you don't want (e.g. you want every file you open to be in 
 
 **Prerequisites:** VSCode
 
-### About AutoImport
-
-Automatically finds, parses and provides code actions and code completion for all available imports.
 
 ### Instructions
 
 1. In VSCode, go to the Extensions Tab and search for the extension (e.g. `Auto Import`).
-
-[[images/auto_import.png]]
-
 2. Click `Install` and then `Reload`.
 
-[[images/reload_install.png]]
+[[images/vscode/search_extensions.png=250x]]
+[[images/vscode/reload_install.png=250x]]
+
+### Extensions
+
+**Live Share**: Seamlessly edit code with multiple devices on one collaborative session. Highly recommended when multiple people are collaborating on the same file (otherwise just use git).
+
+For additional audio/chat/whiteboard, search for the extension pack.
+
+[[images/vscode/extensions_live_share.png=250x]]
+
+[[https://visualstudio.microsoft.com/wp-content/uploads/2018/11/v2-Edit-Comp_FINAL-optimized840.gif=250x]]
+
+**Auto Import**: Automatically adds imports for classes as you type them, and provides autocompletion for any class or method you might be using.
+
+[[images/vscode/extensions_auto_import.png=250x]]
+
+**GitHub Pull Requests**: Browse, review, and manage GitHub pull requests in VS Code.
+
+[[images/vscode/extensions_github_prs.png=250x]]
+[[images/vscode/github_example=250x]]
+
+Make sure to log in to GitHub (appears when you reload).
+[[images/vscode/github_instruction.png=250x]]
+
+**Bracket Pair Colorizer**: Identify matching brackets by color. Customize which characters to match, and which colors to use.
+
+[[images/vscode/extensions_brackets.png=150x]]
+[[images/vscode/brackets_example.png=250x]]
+
 
