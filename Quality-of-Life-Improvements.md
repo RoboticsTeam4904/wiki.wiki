@@ -66,7 +66,7 @@ For additional audio/chat/whiteboard, search for the extension pack.
 
 [[images/vscode/extension_live_share.png | height=100]]
 
-[[https://visualstudio.microsoft.com/wp-content/uploads/2018/11/v2-Edit-Comp_FINAL-optimized840.gif=250x]]
+[[https://visualstudio.microsoft.com/wp-content/uploads/2018/11/v2-Edit-Comp_FINAL-optimized840.gif]]
 
 **Auto Import**: Automatically adds imports for classes as you type them, and provides autocompletion for any class or method you might be using.
 
