@@ -11,7 +11,7 @@
 2. Install Oh My ZSH `$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
 3. In your terminal, hit ⌘i, select Homebrew
 
-This will give you more customizability and shortcuts like (`gcm` for `git checkout master`, `ga` for `git add`, etc.) and a lot more functionality like better autocompleting and substring search history.
+This will give you more customizability and shortcuts like (`gcm` for `git checkout master`, `ga` for `git add`, etc.) and a lot more functionality like better autocompletion and substring search history.
 
 ### Further instructions, customization, and help
 
@@ -36,5 +36,23 @@ If this is something you don't want (e.g. you want every file you open to be in 
 
 ### Instructions
 
-1. In VSCode, go to your settings and make sure you're in `User Settings`
+1. In VSCode, go to your settings and make sure you're in `User Settings`.
 2. Search `preview` and uncheck the setting `Enable Preview`.
+
+## AutoImport in VSCode
+
+**Time Required:** 30 seconds
+
+**Prerequisites:** VSCode
+
+### About AutoImport
+
+Automatically finds, parses and provides code actions and code completion for all available imports.
+
+### Instructions
+
+1. In VSCode, go to the Extensions Tab and search `Auto Import`.
+2. Install the first result.
+3. Hit `Reload` to quickly refresh VSCode (won't delete anything unsaved).
+
+[[images/auto_import.png]]
