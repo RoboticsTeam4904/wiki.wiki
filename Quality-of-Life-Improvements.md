@@ -24,7 +24,7 @@ This will give you more customizability and shortcuts like (`gcm` for `git check
 To customize more, edit your ~/.zshrc file (has instructions in it). 
 It is probably hidden so you can't see it in your visual file navigator, but you can edit it with nano. Use `nano ~/.zshrc`, then use your keyboard to edit the file, and then close and save by hitting ^X (control x), y, then enter.
 
-I use `ZSH_THEME="fino"`, and [iTerm2](https://www.iterm2.com)
+I use `ZSH_THEME="fino"`, and [iTerm2](https://www.iterm2.com).
 
 ## Disabling Preview Mode in VSCode
 
