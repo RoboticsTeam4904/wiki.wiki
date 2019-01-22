@@ -55,8 +55,8 @@ If this is something you don't want (e.g. you want every file you open to be in 
 1. In VSCode, go to the Extensions Tab and search for the extension (e.g. `Auto Import`).
 2. Click `Install` and then `Reload`.
 
-[[images/vscode/search_extensions.png=250x]]
-[[images/vscode/reload_install.png=250x]]
+[[images/vscode/search_extensions.png]]
+[[images/vscode/reload_install.png]]
 
 ### Extensions
 
