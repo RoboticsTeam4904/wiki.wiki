@@ -6,10 +6,10 @@
 
 ### TL;DR
 
-1. Install ZSH: `brew install zsh zsh-completions`
-2. Set ZSH as default: `chsh -s $(which zsh)`
-2. Install Oh My ZSH `$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
-3. In your terminal, hit ⌘i, select Homebrew
+1. `$ brew install zsh zsh-completions` (install ZSH)
+2. `$ chsh -s $(which zsh)` (set ZSH as default)
+2. `$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"` (install Oh My ZSH)
+3. In your terminal, hit ⌘i, select Homebrew (or another theme)
 
 This will give you more customizability and shortcuts like (`gcm` for `git checkout master`, `ga` for `git add`, etc.) and a lot more functionality like better autocompletion and substring search history.
 
@@ -23,6 +23,8 @@ This will give you more customizability and shortcuts like (`gcm` for `git check
 
 To customize more, edit your ~/.zshrc file (has instructions in it). 
 It is probably hidden so you can't see it in your visual file navigator, but you can edit it with nano. Use `nano ~/.zshrc`, then use your keyboard to edit the file, and then close and save by hitting ^X (control x), y, then enter.
+
+I use `ZSH_THEME="fino"`, and [iTerm2](https://www.iterm2.com)
 
 ## Disabling Preview Mode in VSCode
 
