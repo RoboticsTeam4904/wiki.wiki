@@ -13,7 +13,7 @@
 
 This will give you more customizability and shortcuts like (`gcm` for `git checkout master`, `ga` for `git add`, etc.) and a lot more functionality like better autocompletion and substring search history.
 
-[[images/zsh_example.png| height=100]]
+![](images/zsh_example.png| height=100)
 
 ### Further instructions, customization, and help
 
