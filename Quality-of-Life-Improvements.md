@@ -39,9 +39,9 @@ If this is something you don't want (e.g. you want every file you open to be in 
 1. In VSCode, go to your settings and make sure you're in `User Settings`.
 2. Search `preview` and uncheck the setting `Enable Preview`.
 
-## AutoImport in VSCode
+## VSCode Extensions
 
-**Time Required:** 30 seconds
+**Time Required:** 15 seconds each
 
 **Prerequisites:** VSCode
 
@@ -51,8 +51,11 @@ Automatically finds, parses and provides code actions and code completion for al
 
 ### Instructions
 
-1. In VSCode, go to the Extensions Tab and search `Auto Import`.
-2. Install the first result.
-3. Hit `Reload` to quickly refresh VSCode (won't delete anything unsaved).
+1. In VSCode, go to the Extensions Tab and search for the extension (e.g. `Auto Import`).
 
 [[images/auto_import.png]]
+
+2. Click `Install` and then `Reload`.
+
+[[images/reload_install.png]]
+
