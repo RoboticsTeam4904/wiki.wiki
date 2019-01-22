@@ -39,7 +39,7 @@ If this is something you don't want (e.g. you want every file you open to be in 
 1. In VSCode, go to your settings and make sure you're in `User Settings`.
 2. Search `preview` and uncheck the setting `Enable Preview`.
 
-## AutoImport in VSCode
+## Auto Import in VSCode
 
 **Time Required:** 30 seconds
 
