@@ -13,7 +13,7 @@
 
 This will give you more customizability and shortcuts like (`gcm` for `git checkout master`, `ga` for `git add`, etc.) and a lot more functionality like better autocompletion and substring search history.
 
-[](images/zsh_example.png | height=100)
+[[images/zsh_example.png | height=300]]
 
 ### Further instructions, customization, and help
 
@@ -55,8 +55,8 @@ If this is something you don't want (e.g. you want every file you open to be in 
 1. In VSCode, go to the Extensions Tab and search for the extension (e.g. `Auto Import`).
 2. Click `Install` and then `Reload`.
 
-[[images/vscode/search_extensions.png]]
-[[images/vscode/reload_install.png]]
+[[images/vscode/search_extensions.png | height=100]]
+[[images/vscode/reload_install.png | height=100]]
 
 ### Extensions
 
@@ -64,25 +64,25 @@ If this is something you don't want (e.g. you want every file you open to be in 
 
 For additional audio/chat/whiteboard, search for the extension pack.
 
-[[images/vscode/extensions_live_share.png=250x]]
+[[images/vscode/extension_live_share.png | height=100]]
 
 [[https://visualstudio.microsoft.com/wp-content/uploads/2018/11/v2-Edit-Comp_FINAL-optimized840.gif=250x]]
 
 **Auto Import**: Automatically adds imports for classes as you type them, and provides autocompletion for any class or method you might be using.
 
-[[images/vscode/extensions_auto_import.png=250x]]
+[[images/vscode/extension_auto_import.png | height=100]]
 
 **GitHub Pull Requests**: Browse, review, and manage GitHub pull requests in VS Code.
 
-[[images/vscode/extensions_github_prs.png=250x]]
-[[images/vscode/github_example=250x]]
+[[images/vscode/extension_github_prs.png | height=100]]
+[[images/vscode/github_example.png | height=100]]
 
 Make sure to log in to GitHub (appears when you reload).
-[[images/vscode/github_instruction.png=250x]]
+[[images/vscode/github_instruction.png | height=100]]
 
 **Bracket Pair Colorizer**: Identify matching brackets by color. Customize which characters to match, and which colors to use.
 
-[[images/vscode/extensions_brackets.png=150x]]
-[[images/vscode/brackets_example.png=250x]]
+[[images/vscode/extension_brackets.png | height=100]]
+[[images/vscode/brackets_example.png | height=100]]
 
 
