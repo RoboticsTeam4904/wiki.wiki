@@ -1,4 +1,4 @@
-**Prerequesites:** [Eclipse installation](Installing-Eclipse-and-Command-Line-Tools-(via-Homebrew))  
+**Prerequisites:** [Eclipse installation](Installing-Eclipse-and-Command-Line-Tools-(via-Homebrew))  
 **Time Required:** 5-10 minutes, depending on internet speed
 
 *Note: When there is a WPILib update available, you should update the plugin ASAP. If you do not do this, do not expect any code on your computer to work (it still might, but do not expect it to).*
