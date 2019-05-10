@@ -182,6 +182,8 @@ which can be interacted with either through setting function pointers for certai
 `CAN_add_id` or by passing AbstractTeensyCAN objects to `CAN_add`. It is important to call `CAN_update`
 frequently to run all of the callbacks. Writing is done through the `CAN_write` function.
 
+Important to note is the Arduino/Teensyduino version compatibility of the TeensyCANBase library. Due to recent changes in FlexCAN, there is an compatibility issue with the way FlexCAN inities CAN and the way TeensyCANBase expects it to. As such, the current version of TeensyCANBase only works with Arduino 1.6.15 and Teensyduino 1.34.
+
 <a name="debugging"></a>
 ## V. CAN Debugging
 
