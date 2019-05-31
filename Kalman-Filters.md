@@ -4,13 +4,13 @@
 
 *  **Prerequisites**
 
-	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distribution).
+	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
-	* Understanding of [covariance matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrix).
+	* Understanding of [covariance matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrices).
 
-	* Understanding of [linear maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Map).
+	* Understanding of [linear maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Maps).
 
-	* Familiarity with a [state space](https://github.com/RoboticsTeam4904/wiki/wiki/State-Space).
+	* Familiarity with a [state space](https://github.com/RoboticsTeam4904/wiki/wiki/State-Spaces).
 
   
   
@@ -27,11 +27,11 @@ There are many different types of Kalman Filters, mainly because the most basic 
 
   
 
-1.  [Extended Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Extended-Kalman-Filter)
+1.  [Extended Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Extended-Kalman-Filters)
 
-2.  [Unscented Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Unscented-Kalman-Filter)
+2.  [Unscented Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Unscented-Kalman-Filters)
 
-3.  [Multi Modal Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Multi-Modal-Kalman-Filter)
+3.  [Multi Modal Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Multi-Modal-Kalman-Filters)
 
   
 
