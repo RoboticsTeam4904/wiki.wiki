@@ -20,7 +20,7 @@ The reason why you can't do anything non-linear with the naive Kalman Filter is 
 
 To learn more, visit the wiki article on [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
-[Extended Kalman Filter](#extended-kalman-filter)
+- [Extended Kalman Filter](#extended-kalman-filter)
   - [Setting up the Equations](#setting-up-the-equations)
   - [The Prediction Update Step](#the-prediction-update-step)
     - [Linear Approximation](#linear-approximation)
