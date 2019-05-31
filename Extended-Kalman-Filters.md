@@ -1,7 +1,7 @@
 * **Time Required:** 15-20 minutes.
 
 * **Prerequisites**  
-	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters.md)
+	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters)
     	* Understanding of all prerequisites
 	* Multivariable Calculus
     	* Jacobian Matrices
@@ -18,7 +18,7 @@ Before understanding how the Extended Kalman Filter works, it's important to und
 
 The reason why you can't do anything non-linear with the naive Kalman Filter is that Gaussian distributions can only be maintained step-by-step if we **linearly** transform our state and covariance.  
 
-To learn more, visit the wiki article on [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions.md).
+To learn more, visit the wiki article on [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
 [Extended Kalman Filter](#extended-kalman-filter)
   - [Setting up the Equations](#setting-up-the-equations)
