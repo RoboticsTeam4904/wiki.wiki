@@ -1,4 +1,4 @@
-*  **Time Required:** 30-60 minutes.
+*  **Time Required:** 30-45 minutes.
 
   
 
