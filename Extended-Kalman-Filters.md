@@ -1,7 +1,7 @@
 * **Time Required:** 15-20 minutes.
 
 * **Prerequisites**  
-	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters.md)
+	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters)
     	* Understanding of all prerequisites
 	* Multivariable Calculus
     	* Jacobian Matrices
