@@ -1,7 +1,7 @@
 * **Time Required:** 15-20 minutes.
 
 * **Prerequisites**  
-	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters)
+	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters.md)
     	* Understanding of all prerequisites
 	* Multivariable Calculus
     	* Jacobian Matrices
@@ -20,8 +20,17 @@ The reason why you can't do anything non-linear with the naive Kalman Filter is 
 
 To learn more, visit the wiki article on [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions.md).
 
+[Extended Kalman Filter](#extended-kalman-filter)
+  - [Setting up the Equations](#setting-up-the-equations)
+  - [The Prediction Update Step](#the-prediction-update-step)
+    - [Linear Approximation](#linear-approximation)
+  - [Measurement Update Step](#measurement-update-step)
+  - [Implementation Notes](#implementation-notes)
+    - [_f_ and _h_](#f-and-h)
+    - [When to use the EKF](#when-to-use-the-ekf)
+
 ### Setting up the Equations
-In order to understand how to solve this limiting problem, we can make new equations. We remember that the two main equations that we assumed were linear were used to calculate the state vector and predicted sensor measurements. We used to have this assumption:  
+In order to understand how to solve-this limiting problem, we can make new equations. We remember that the two main equations that we assumed were linear were used to calculate the state vector and predicted sensor measurements. We used to have this assumption:  
 
 <img  src=http://latex2png.com/output//latex_cfd376c3d65bc82bccce955445e2aec4.png  height=20>
 
