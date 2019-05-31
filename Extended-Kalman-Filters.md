@@ -1,0 +1,140 @@
+* **Time Required:** 15-20 minutes.
+
+* **Prerequisites**  
+	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters.md)
+    	* Understanding of all prerequisites
+	* Multivariable Calculus
+    	* Jacobian Matrices
+
+### Why use the filter?
+Before understanding how the Extended Kalman Filter works, it's important to understand the need. When we made the normal Kalman Filter, we made an important assumption. that our state was linear. We did this in two, independent places:
+
+1. In  the control update and the state update, we used the matrices _A_ and _B_ to transform our input data: however, the fact that we use these matrices assumes linearity—we can only manipulate the state vector and control input linearly...
+
+## Extended Kalman Filter
+
+
+1. For the sensor data, we assume we can linearly transform the state vector to sensor data. However, this could easily be untrue—it is an oversimplification which has to happen for basic Kalman filters.
+
+The reason why you can't do anything non-linear with the naive Kalman Filter is that Gaussian distributions can only be maintained step-by-step if we **linearly** transform our state and covariance.  
+
+To learn more, visit the wiki article on [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions.md).
+
+### Setting up the Equations
+In order to understand how to solve this limiting problem, we can make new equations. We remember that the two main equations that we assumed were linear were used to calculate the state vector and predicted sensor measurements. We used to have this assumption:  
+
+<img  src=http://latex2png.com/output//latex_cfd376c3d65bc82bccce955445e2aec4.png  height=20>
+
+<br/>
+
+<img src=http://latex2png.com/output//latex_c1b20caa28be17f5a79ae915446755d3.png  height=20>
+
+Where <img src=http://latex2png.com/output//latex_8a6bd391c9a93773b86d2bcdc8de9ae5.png height=17> is the predicted sensor measurement. Now, because we can't assume linearity anymore, we have to rewrite these, removing _A_, _B_, and _H_. We do so by simply describing these equations with arbitrary functions, instead of matrices:
+
+<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=20>
+
+<br/>
+
+<img src =http://latex2png.com/output//latex_33cf5764667c1bc26b8d9d5edb7f5928.png height=18>
+
+These functions would have to be obtained mathematically, just like the matrices were. Now, the challenge is integrating these functions with the rest of the Kalman Filter—specifically, how can we use these functions to update our Gaussian blobs from state to state?
+
+### The Prediction Update Step
+In the prediction update, we have two main equations, like before. In these equations, we solve for the updated state vector and the updated covariance matrix. The equation for the updated state vector is obvious, since we provided it above:
+
+<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=21>
+
+Getting the equation for the covariance update is more confusing. Previously, we used the nifty fact that you can easily update the covariance matrix if you mapped your state vector linearly. Now, however, **we didn't** map our state vector linearly, putting us in a very sticky situation. 
+
+#### Linear Approximation
+We can solve this problem, however, using a linear approximation of our function _f_. In other words, we find a matrix by which will linearly map our distribution. This will create a distribution which is close to being correct—a pretty accurate approximation. 
+
+Here's is an example to facilitate conceptual understanding. Imagine that you need to find a linear function which maps a more complex function around a certain point. We can do this by using a tangent line, which becomes a **linear approximation** for the function around this mean <img src=http://latex2png.com/output//latex_246adeb2d18fa79d8c0172817a7ebc90.png height=13>:
+
+<img src=http://tutorial.math.lamar.edu/Classes/CalcI/LinearApproximations_Files/image001.png height=200>
+
+Extending our example, we can imagine a linear approximation of a vector function, which can give us a linear map which we feed into our covariance update. So, we imagine that we have magically obtained a matrix _F<sub>k</sub>_ which is the linear approximation of _f_. Then, our covariance update equation would be:
+
+<img src=http://latex2png.com/output//latex_eb6b5a7cc1a9897e0d1904bb9ddd7605.png height=23	>
+
+Notice that _F<sub>k</sub>_ is time-step dependent. This is because for every single linear approximation, we have a different mean we are approximating off of. 
+
+Finally, now, we can figure out what our _F<sub>k</sub>_ is. We can differentiate our function _f_ to get the Jacobian matrix, which is our linear map. Our matrix _F<sub>k</sub>_ is defined as:
+
+<img src=http://latex2png.com/output//latex_04d7624fe71dc65224d76697a125aa4f.png height=85>
+
+In this definition, the _f<sub>i</sub>_ term is the function that calculates the ith element of the updated state vector from the previous state vector. <img src=http://latex2png.com/output//latex_e28f4508a55cafa7df75ac5353d6f009.png height=17> is the ith element of <img src=http://latex2png.com/output//latex_8b3a567cc05e9d68e583646ce4ac55c1.png height=20>. Every _x<sub>i</sub>_ is the ith element of the input state vector.
+
+_F<sub>k</sub>_ remains constant in terms of _x<sub>i</sub>_, but in every time step the actual values of each element have to be plugged in, given <img  src="http://latex2png.com/output//latex_4f9b07f9f69b08bf3b28bf0545c9249d.png"  width="17"/>.
+
+So, our prediction update step equations:
+
+<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=23>
+
+<br/>
+
+<img src=http://latex2png.com/output//latex_eb6b5a7cc1a9897e0d1904bb9ddd7605.png height=23>
+
+### Measurement Update Step
+
+We can change this step very similarly to how we changed the last step. We rename _H_ to be _H<sub>k+1</sub>_, and it now represents the Jacobian matrix for the function _h_. We can simply use our original Kalman Filter equations, but whenever we have a <img src=http://latex2png.com/output//latex_b938688161a3fa1d86a12ef17ace1a56.png height=21>, which is supposed to represent <img src=http://latex2png.com/output//latex_72de8a508f176ee106b4327b6838ce36.png height=14>, we can replace it with <img src=http://latex2png.com/output//latex_3c13c2e71c19afcf4f44ad0f37990ddf.png height=20>. In every other case, however, we can simply rename the symbol to _H<sub>k+1</sub>_. Similarly to the prediction update step, we add the _k+1_ subscript to _H_ because the matrix now changes based on the state vector prediction. So, we easily have our measurement update equations, finished.
+
+We have finished describing the Extended Kalman Filter. Below, we display the **final EKF equations**. Have fun with them!
+
+<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=23>
+
+<br/>
+
+<img src=http://latex2png.com/output//latex_eb6b5a7cc1a9897e0d1904bb9ddd7605.png height=23>
+
+<br/>
+
+<img src=http://latex2png.com/output//latex_949dd293dd0f490202041165c1345398.png height=22>
+
+<br/>
+
+<img src=http://latex2png.com/output//latex_1ec0213b4cc80f212aafe94a70066a55.png height=22>
+
+<br/>
+
+<img src=http://latex2png.com/output//latex_979bfb36c59920e25cc1b00486964012.png height=22>
+
+
+### Implementation Notes
+Here are some implementation notes specific to the Extended Kalman Filter.
+
+#### _f_ and _h_
+These two functions can include any constants as well as the state vector elements—if necessary, you can even pass the time step into the functions. This won't change the equations at all, except for adding one more input to the functions.
+
+Additionally, it's important that these functions are differentiable—because we are taking the derivative. They do not, however, have to be invertible functions. Most of the time, multiple states can produce the same sensor data.
+
+#### When to use the EKF
+Although this might seem like a great filter, it's also important to remember that it isn't an instant solution to the problem of non-linear functions—there are other options, such as the [Unscented Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Unscented-Kalman-Filters), which may be better. The EKF doesn't fix everything, but rather improves the Kalman Filter so that it can work with more complex systems.
+
+
+Sources:
+*  [How Extended Kalman Filters Work](https://towardsdatascience.com/extended-kalman-filter-43e52b16757d)
+
+*  [SLAM Course - 04](https://www.youtube.com/watch?v=DE6Jn2cB4J4)
+
+
+*  [Extended Kalman Filter Lecture Notes](https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/kalman/ekf_lecture_notes.pdf)
+
+
+*  [PDF Explanation of Kalman Filters](https://ags.cs.uni-kl.de/fileadmin/inf_ags/opt-ss12/lec10_opt.pdf)
+
+
+*  [EKF Tutorial](https://www.cse.sc.edu/~terejanu/files/tutorialEKF.pdf)
+
+
+*  [Extended Kalman Filters](https://www.goddardconsulting.ca/extended-kalman-filter.html)
+
+* [Lecture on Kalman Filters](https://nptel.ac.in/courses/101108057/downloads/Lecture-30.pdf)
+
+* [Linear Approximation Image](http://tutorial.math.lamar.edu/Classes/CalcI/LinearApproximations_Files/image001.png)
+
+  
+  
+
+Tools:
+*  [Latex to Images](http://latex2png.com/)
