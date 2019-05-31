@@ -6,7 +6,7 @@
 	* Multivariable Calculus
     	* Jacobian Matrices
 
-### Why use the filter?
+### Why Use the filter?
 Before understanding how the Extended Kalman Filter works, it's important to understand the need. When we made the normal Kalman Filter, we made an important assumption. that our state was linear. We did this in two, independent places:
 
 1. In  the control update and the state update, we used the matrices _A_ and _B_ to transform our input data: however, the fact that we use these matrices assumes linearity—we can only manipulate the state vector and control input linearly...
