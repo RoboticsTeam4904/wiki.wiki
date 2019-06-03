@@ -1,4 +1,4 @@
-* **Time Required:** 15-20 minutes.
+* **Time Required:** 15-30 minutes.
 
 * **Prerequisites**  
 	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters)
