@@ -20,93 +20,93 @@ The reason why you can't do anything non-linear with the naive Kalman Filter is 
 
 To learn more, visit the wiki article on [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
-- [Extended Kalman Filter](#extended-kalman-filter)
-  - [Setting up the Equations](#setting-up-the-equations)
-  - [The Prediction Update Step](#the-prediction-update-step)
-    - [Linear Approximation](#linear-approximation)
-  - [Measurement Update Step](#measurement-update-step)
-  - [Implementation Notes](#implementation-notes)
-    - [_f_ and _h_](#f-and-h)
-    - [When to use the EKF](#when-to-use-the-ekf)
+ - [Extended Kalman Filter](#extended-kalman-filter)
+   - [Setting up the Equations](#setting-up-the-equations)
+   - [The Prediction Update Step](#the-prediction-update-step)
+     - [Linear Approximation](#linear-approximation)
+   - [Measurement Update Step](#measurement-update-step)
+   - [Implementation Notes](#implementation-notes)
+     - [_f_ and _h_](#f-and-h)
+     - [When to use the EKF](#when-to-use-the-ekf)
 
 ### Setting up the Equations
 In order to understand how to solve-this limiting problem, we can make new equations. We remember that the two main equations that we assumed were linear were used to calculate the state vector and predicted sensor measurements. We used to have this assumption:  
 
-<img  src=http://latex2png.com/output//latex_cfd376c3d65bc82bccce955445e2aec4.png  height=20>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%20%3D%20A%5Chat%7Bx%7D_k%20&plus;%20Bu_k  height=22>
 
 <br/>
 
-<img src=http://latex2png.com/output//latex_c1b20caa28be17f5a79ae915446755d3.png  height=20>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu_%5Ctext%7Bsensor%7D%3D%20H%5Chat%7Bx%7D_%7Bk&plus;1%7D  height=20>
 
-Where <img src=http://latex2png.com/output//latex_8a6bd391c9a93773b86d2bcdc8de9ae5.png height=17> is the predicted sensor measurement. Now, because we can't assume linearity anymore, we have to rewrite these, removing _A_, _B_, and _H_. We do so by simply describing these equations with arbitrary functions, instead of matrices:
+Where <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu_%5Ctext%7Bsensor%7D height=15> is the predicted sensor measurement. Now, because we can't assume linearity anymore, we have to rewrite these, removing _A_, _B_, and _H_. We do so by simply describing these equations with arbitrary functions, instead of matrices:
 
-<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=20>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk&plus;1%7D%20%3D%20f%28%5Chat%7Bx%7D_k%2C%20u_k%29 height=21>
 
 <br/>
 
-<img src =http://latex2png.com/output//latex_33cf5764667c1bc26b8d9d5edb7f5928.png height=18>
+<img src =https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu_%5Ctext%7Bsensor%7D%3D%20h%28%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29 height=24>
 
 These functions would have to be obtained mathematically, just like the matrices were. Now, the challenge is integrating these functions with the rest of the Kalman Filter—specifically, how can we use these functions to update our Gaussian blobs from state to state?
 
 ### The Prediction Update Step
 In the prediction update, we have two main equations, like before. In these equations, we solve for the updated state vector and the updated covariance matrix. The equation for the updated state vector is obvious, since we provided it above:
 
-<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=21>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk&plus;1%7D%20%3D%20f%28%5Chat%7Bx%7D_k%2C%20u_k%29 height=21>
 
 Getting the equation for the covariance update is more confusing. Previously, we used the nifty fact that you can easily update the covariance matrix if you mapped your state vector linearly. Now, however, **we didn't** map our state vector linearly, putting us in a very sticky situation. 
 
 #### Linear Approximation
 We can solve this problem, however, using a linear approximation of our function _f_. In other words, we find a matrix by which will linearly map our distribution. This will create a distribution which is close to being correct—a pretty accurate approximation. 
 
-Here's is an example to facilitate conceptual understanding. Imagine that you need to find a linear function which maps a more complex function around a certain point. We can do this by using a tangent line, which becomes a **linear approximation** for the function around this mean <img src=http://latex2png.com/output//latex_246adeb2d18fa79d8c0172817a7ebc90.png height=13>:
+Here's is an example to facilitate conceptual understanding. Imagine that you need to find a linear function which maps a more complex function around a certain point. We can do this by using a tangent line, which becomes a **linear approximation** for the function around this mean <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu height=13>:
 
 <img src=http://tutorial.math.lamar.edu/Classes/CalcI/LinearApproximations_Files/image001.png height=200>
 
 Extending our example, we can imagine a linear approximation of a vector function, which can give us a linear map which we feed into our covariance update. So, we imagine that we have magically obtained a matrix _F<sub>k</sub>_ which is the linear approximation of _f_. Then, our covariance update equation would be:
 
-<img src=http://latex2png.com/output//latex_eb6b5a7cc1a9897e0d1904bb9ddd7605.png height=23	>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P%27_%7Bk&plus;1%7D%20%3D%20F_kP_kF_k%5ET height=23	>
 
 Notice that _F<sub>k</sub>_ is time-step dependent. This is because for every single linear approximation, we have a different mean we are approximating off of. 
 
 Finally, now, we can figure out what our _F<sub>k</sub>_ is. We can differentiate our function _f_ to get the Jacobian matrix, which is our linear map. Our matrix _F<sub>k</sub>_ is defined as:
 
-<img src=http://latex2png.com/output//latex_04d7624fe71dc65224d76697a125aa4f.png height=85>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20F_k%20%3D%20%5Cbegin%7Bpmatrix%7D%20%5Cfrac%7B%5Cpartial%20f_1%7D%7B%5Cpartial%20x_1%7D%20%26%20...%20%26%20%5Cfrac%7B%5Cpartial%20f_1%7D%7B%5Cpartial%20x_n%7D%20%5C%5C%20...%20%26%20...%20%26%20...%20%5C%5C%20%5Cfrac%7B%5Cpartial%20f_n%7D%7B%5Cpartial%20x_1%7D%20%26%20...%20%26%20%5Cfrac%7B%5Cpartial%20f_n%7D%7B%5Cpartial%20x_n%7D%20%5Cend%7Bpmatrix%7D height=85>
 
-In this definition, the _f<sub>i</sub>_ term is the function that calculates the ith element of the updated state vector from the previous state vector. <img src=http://latex2png.com/output//latex_e28f4508a55cafa7df75ac5353d6f009.png height=17> is the ith element of <img src=http://latex2png.com/output//latex_8b3a567cc05e9d68e583646ce4ac55c1.png height=20>. Every _x<sub>i</sub>_ is the ith element of the input state vector.
+In this definition, the _f<sub>i</sub>_ term is the function that calculates the ith element of the updated state vector from the previous state vector. <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20f_i%28%5Chat%7Bx%7D_k%29 height=20> calculates the ith element of <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D height=20>. Every _x<sub>i</sub>_ is the ith element of the input state vector.
 
-_F<sub>k</sub>_ remains constant in terms of _x<sub>i</sub>_, but in every time step the actual values of each element have to be plugged in, given <img  src="http://latex2png.com/output//latex_4f9b07f9f69b08bf3b28bf0545c9249d.png"  width="17"/>.
+_F<sub>k</sub>_ remains constant in terms of _x<sub>i</sub>_, but in every time step the actual values of each element have to be plugged in, given <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_k"  width="17"/>. To learn more, go to [Jacobian Matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Jacobian-Matrices).
 
 So, our prediction update step equations:
 
-<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=23>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk&plus;1%7D%20%3D%20f%28%5Chat%7Bx%7D_k%2C%20u_k%29 height=23>
 
 <br/>
 
-<img src=http://latex2png.com/output//latex_eb6b5a7cc1a9897e0d1904bb9ddd7605.png height=23>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P%27_%7Bk&plus;1%7D%20%3D%20F_kP_kF_k%5ET height=23>
 
 ### Measurement Update Step
 
-We can change this step very similarly to how we changed the last step. We rename _H_ to be _H<sub>k+1</sub>_, and it now represents the Jacobian matrix for the function _h_. We can simply use our original Kalman Filter equations, but whenever we have a <img src=http://latex2png.com/output//latex_b938688161a3fa1d86a12ef17ace1a56.png height=21>, which is supposed to represent <img src=http://latex2png.com/output//latex_72de8a508f176ee106b4327b6838ce36.png height=14>, we can replace it with <img src=http://latex2png.com/output//latex_3c13c2e71c19afcf4f44ad0f37990ddf.png height=20>. In every other case, however, we can simply rename the symbol to _H<sub>k+1</sub>_. Similarly to the prediction update step, we add the _k+1_ subscript to _H_ because the matrix now changes based on the state vector prediction. So, we easily have our measurement update equations, finished.
+We can change this step very similarly to how we changed the last step. We rename _H_ to be _H<sub>k+1</sub>_, and it now represents the Jacobian matrix for the function _h_. We can simply use our original Kalman Filter equations, but whenever we have a <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20H%5Chat%7Bx%7D%27_%7Bk&plus;1%7D height=21>, which is supposed to represent <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu_%5Ctext%7Bsensor%7D height=14>, we can replace it with <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20h%28%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29 height=20>. In every other case, however, we can simply rename the symbol to _H<sub>k+1</sub>_. Similarly to the prediction update step, we add the _k+1_ subscript to _H_ because the matrix now changes based on the state vector prediction. So, we easily have our measurement update equations, finished.
 
 We have finished describing the Extended Kalman Filter. Below, we display the **final EKF equations**. Have fun with them!
 
-<img src=http://latex2png.com/output//latex_5ebfb90f81ece7cb85f3da15fddcf9bf.png height=23>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%20%3D%20f%28%5Chat%7Bx%7D_k%2C%20u_k%29 height=23>
 
 <br/>
 
-<img src=http://latex2png.com/output//latex_eb6b5a7cc1a9897e0d1904bb9ddd7605.png height=23>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P%27_%7Bk&plus;1%7D%20%3D%20F_kP_kF_k%5ET height=23>
 
 <br/>
 
-<img src=http://latex2png.com/output//latex_949dd293dd0f490202041165c1345398.png height=22>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20K%27_%7Bk&plus;1%7D%20%3D%20P%27_%7Bk&plus;1%7DH_%7Bk&plus;1%7D%5ET%28H_%7Bk&plus;1%7DP%27_%7Bk&plus;1%7DH_%7Bk&plus;1%7D%5ET&plus;R%29%5E%7B-1%7D height=22>
 
 <br/>
 
-<img src=http://latex2png.com/output//latex_1ec0213b4cc80f212aafe94a70066a55.png height=22>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk&plus;1%7D%20%3D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D&plus;K%27_%7Bk&plus;1%7D%28%5Cvec%7Bz%7D_%7Bk&plus;1%7D-h%28%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29%29 height=23>
 
 <br/>
 
-<img src=http://latex2png.com/output//latex_979bfb36c59920e25cc1b00486964012.png height=22>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%20%3D%20%28I-K%27_%7Bk&plus;1%7DH_%7Bk&plus;1%7D%29P%27_%7Bk&plus;1%7D height=22>
 
 
 ### Implementation Notes
@@ -146,4 +146,5 @@ Sources:
   
 
 Tools:
-*  [Latex to Images](http://latex2png.com/)
+
+*  [Latex to Images](https://www.codecogs.com/latex/eqneditor.php)
