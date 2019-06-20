@@ -80,7 +80,7 @@ This new matrix is only used to get to the next time step covariance and state v
 <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P%27_%7Bk&plus;1%7D%20%3D%20%5Csum_%7Bi%3D0%7D%5E%7B2n%7D%20W%5E%5Ctext%7B%28c%29%7D_i%28X%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29%28X%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29%5ET&plus;Q height=55>
 
 
-Q, here, is the process noise—similar to both the EKF and the naive Kalman Filter.
+Q, here, is the process noise—similar to both the EKF and the naive Kalman Filter. The covariance equation works because, as you may notice, the matrix definition is the same as a normal definition of a covariance matrix, except we have weight coefficients instead of dividing by (n-1). If you don't remember this definition of covariance matrices, go [here](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrices).
 
 <!-- The derivation of these equations is quite complicated. TODO: Find a good link for this stuff.-->
 
@@ -113,7 +113,7 @@ Now that we have our measurement sigma points matrix. Below are the equations we
 
 <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%20%3D%20P_%7Bk&plus;1%7D-K_%7Bk&plus;1%7DP_%7B%5Ctilde%7Bz%7D_%7Bk&plus;1%7D%5Ctilde%7Bz%7D_%7Bk&plus;1%7D%7DK_%7Bk&plus;1%7D%5ET height=25>
 
-These are the final equations for the Unscented Kalman Filter!
+These are the final equations for the Unscented Kalman Filter! The covariances are estimated similarly as above, but the calculation for the Kalman gain is more complicated...
 
 <!-- TODO: Add explanations or derivations for these equations (can't find them anywhere) -->
 
