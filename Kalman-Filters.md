@@ -4,9 +4,9 @@
 
 *  **Prerequisites**
 
-	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
-
 	* Understanding of [covariance matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrices).
+
+	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
 	* Understanding of [linear maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Maps).
 
