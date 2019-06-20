@@ -18,14 +18,14 @@ For a random variable, the variance is a tool to figure out how spread out its d
 
 <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Csigma^2%20%3D%20E%5B%28X-E%5BX%5D%29%5E2%5D%3DE%5BX%5E2%5D-E%5BX%5D%5E2 height=20>
 
-In this equation, E[] means the expected value. It was simplified from the fact that E[X+Y] = E[X] + E[Y] and X*E[X] = E[X]<sup>2</sup>. Because the difference between a value and the expected value is squared, greater differences create a greater variance. The variance has to be non-negative.
+In this equation, E[] means the expected value. It was simplified from the fact that E[X+Y] = E[X] + E[Y] and X*E[X] = E[X]<sup>2</sup>. Because the difference between a value and the expected value is squared, greater differences create a greater variance. The variance has to be nonnegative.
 
 #### Covariance Formula
 The covariance is a way to figure out the relationship between two different random variables. The equation to calculate it is very similar to that of a variance:
 
 <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5CSigma%20%3D%20E%5B%28X-E%5BX%5D%29%28Y-E%28Y%29%29%5D%20%3D%20E%5BXY%5D-E%5BX%5DE%5BY%5D height=19>
 
-If the two variables are independent, then E[XY]=E[X]E[Y], so the covariance of two independent variables is zero. On the other hand, we can see that the covariance of a variable with itself is the variance of that variable. The covariance does not need to a nonnegative like the variance.
+If the two variables are independent, then E[XY]=E[X]E[Y], so the covariance of two independent variables is zero. On the other hand, we can see that the covariance of a variable with itself is the variance of that variable. The covariance does not need to nonnegative like the variance.
 
 ### Building the Matrix
 If we have a vector of _n_ random variables, we need a structure to capture the relationships between them. We can do this using a **covariance matrix**, which is simply a matrix of all the covariances between the random variables:
