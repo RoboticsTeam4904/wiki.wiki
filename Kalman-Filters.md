@@ -4,11 +4,11 @@
 
 *  **Prerequisites**
 
+	* Understanding of [linear maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Maps).
+
 	* Understanding of [covariance matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrices).
 
 	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
-
-	* Understanding of [linear maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Maps).
 
 	* Familiarity with a [state space](https://github.com/RoboticsTeam4904/wiki/wiki/State-Spaces).
 
