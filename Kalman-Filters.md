@@ -86,7 +86,7 @@ The covariance matrix generalizes the idea of "variance" to multiple dimensions,
 
   
 
-It is important to remember that the mean <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu"  width=10> of the Gaussian "blob" will be the state vector <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_k"  width="17"/>.
+It is important to remember that the mean &mu; of the Gaussian "blob" will be the state vector <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_k"  width="17"/>. To convert &mu; and the covariance matrix to a Gaussian blob, you can use a **Probability Distribution Function**. To learn more, go [here](https://github.com/TeamRobotics4904/wiki/wiki/Gaussian-Distributions).
 
   
 
