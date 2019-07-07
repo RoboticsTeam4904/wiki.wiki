@@ -1,4 +1,4 @@
-* **Time Required:** 15-30 minutes.
+* **Time Required:** 10-15 minutes.
 
 * **Prerequisites**  
 	* Basic Statistics
