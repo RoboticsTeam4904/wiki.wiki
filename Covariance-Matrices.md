@@ -11,6 +11,16 @@
 ## Covariance Matrices
 _Covariance matrices, also called normal distributions, are an integral component of the Kalman Filter algorithm. Currently, this article was written primarily for the purpose of preparing readers for different types of these filters._
 
+- [Covariance Matrices](#Covariance-Matrices)
+	- [Covariances](#Covariances)
+		- [Variances](#Variances)
+		- [Covariance Formula](#Covariance-Formula)
+	- [Building the Matrix](#Building-the-Matrix)
+	- [Purpose](#Purpose)
+	- [Properties](#Properties)
+		- [Linear Maps](#Linear-Maps)
+		- [Estimation](#Estimation)
+
 ### Covariances
 
 #### Variances
