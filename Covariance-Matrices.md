@@ -40,7 +40,7 @@ This is an extremely similar definition to the variance of a random variable.
 
 ### Purpose
 
-For Kalman filters, covariance matrices are useful becasuse they can be used to produce a Gaussian "blob." While a standard variance can produce a normal distribution, including the relationship between random variables in a covariance matrix can produce a multidimensional normal distribution which takes into account the connection between variables. To learn about how this happens, read [this](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions) article.
+For Kalman filters, covariance matrices are useful because they can be used to produce a Gaussian "blob." While a standard variance can produce a normal distribution, including the relationship between random variables in a covariance matrix can produce a multidimensional normal distribution which takes into account the connection between variables. To learn about how this happens, read [this](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions) article.
 
 
 ### Properties
