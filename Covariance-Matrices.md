@@ -9,7 +9,7 @@
   	* [Linear Maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Maps)
 
 ## Covariance Matrices
-Covariance matrices are very important to [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters)—currently, this article is primarily for understanding these algorithms better.
+_Covariance matrices, also called normal distributions, are an integral component of the Kalman Filter algorithm. Currently, this article was written primarily for the purpose of preparing readers for different types of these filters._
 
 ### Covariances
 
