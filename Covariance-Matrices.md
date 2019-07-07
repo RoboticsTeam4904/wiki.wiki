@@ -58,7 +58,7 @@ Given many "points," which are vectors of random variables, it is possible to es
 
 In this equation, x represents a sample of "points."
 
-After reading this article, for the purpose of understanding Kalman Filters, you should go to [this article](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
+If you read this article as a prerequisite to understanding Kalman Filters, you should now go to [this article](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
 
 Sources:
