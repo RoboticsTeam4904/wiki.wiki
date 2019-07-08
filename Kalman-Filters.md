@@ -302,6 +302,8 @@ We've finished all of our equations!
 
 <img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk&plus;1%7D%20%3D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D&plus;K%27_%7Bk&plus;1%7D%28%5Cvec%7Bz%7D_%7Bk&plus;1%7D-H%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29  height=22>
 
+<br/>
+
 <img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%20%3D%20%28I-K%27H%29P%27_%7Bk&plus;1%7D  height=22>
 
 <br/>
