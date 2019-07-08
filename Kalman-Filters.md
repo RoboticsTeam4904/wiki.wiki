@@ -337,7 +337,7 @@ A and B are simpler matrices, as you simply need to figure out how the state wil
 
   
 
-H is more complicated, because converting data from state space to sensor space isn't a trivial thing. If the number of sensors is M and the number of sensors is N, the matrix H has the dimensions MxN. Figuring out the actual values, though, requires specific math that you have to do case by case.
+H is more complicated, because converting data from state space to sensor space isn't a trivial thing. If the number of sensors is M and the number of sensors is N, the matrix H has the dimensions MxN. Figuring out the actual values, though, requires specific math that you have to do case by case. It is very possible that you can't find an H which is an accurate transformation, in which case you need to use an [Extended Kalman Filter](https://www.github.com/RoboticsTeam4904/wiki/wiki/Extended-Kalman-Filters) or an [Unscented Kalman Filter](https://www.github.com/RoboticsTeam4904/wiki/wiki/Unscented-Kalman-Filters).
 
   
 
