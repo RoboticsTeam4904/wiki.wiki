@@ -10,6 +10,8 @@
 
 	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
+	* Familiarity with a [state space](https://github.com/RoboticsTeam4904/wiki/wiki/State-Spaces).
+
   
   
 
@@ -41,21 +43,21 @@ Before reading the articles above, you should probably read this one first. The 
 
 In order to understand Kalman Filters, we'll start with the simplest version of the concept, and expand it to the fully fledged Kalman Filter.
 
-- [Kalman Filters](#kalman-filters)
-  - [Our State Space](#our-state-space)
-  - [The Covariance Matrix](#the-covariance-matrix)
-  - [The Prediction Update Step](#the-prediction-update-step)
-    - [Updating our System](#updating-our-system)
-    - [Factoring in Control Data](#factoring-in-control-data)
-  - [Measurement Update Step](#measurement-update-step)
-    - [State Space to Sensor Measurements](#state-space-to-sensor-measurements)
-    - [Combining Real and Theoretical Sensor Measurements](#combining-real-and-theoretical-sensor-measurements)
-  - [Implementation Notes](#implementation-notes)
-    - [Choosing Control and Covariance Matrices](#choosing-control-and-covariance-matrices)
-      - [P<sub>0</sub> and <img src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmathbf%7B%5Chat%7Bx%7D_0%7D" width="20"/>:](#psub0sub-and-img-src%22httpslatexcodecogscomgiflatex5cdpi7b3007d205cmathbf7b5chat7bx7d07d%22-width%2220%22)
-      - [A, B, and H](#a-b-and-h)
-      - [R and Q](#r-and-q)
-      - [<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmathbf%7B%5CDelta%20t%7D height=12>](#img-srchttpslatexcodecogscomgiflatex5cdpi7b3007d205cmathbf7b5cdelta20t7d-height12)
+- [Kalman Filters](#Kalman-Filters)
+  - [Our State Space](#Our-State-Space)
+  - [The Covariance Matrix](#The-Covariance-Matrix)
+  - [The Prediction Update Step](#The-Prediction-Update-Step)
+    - [Updating our System](#Updating-our-System)
+    - [Factoring in Control Data](#Factoring-in-Control-Data)
+  - [Measurement Update Step](#Measurement-Update-Step)
+    - [State Space to Sensor Measurements](#State-Space-to-Sensor-Measurements)
+    - [Combining Real and Theoretical Sensor Measurements](#Combining-Real-and-Theoretical-Sensor-Measurements)
+  - [Implementation Notes](#Implementation-Notes)
+    - [Choosing Control and Covariance Matrices](#Choosing-Control-and-Covariance-Matrices)
+      - [P<sub>0</sub> and <img src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmathbf%7B%5Chat%7Bx%7D_0%7D" width="20"/>:](#Psub0sub-and-img-src%22httpslatexcodecogscomgiflatex5Cdpi7B3007D205Cmathbf7B5Chat7Bx7D07D%22-width%2220%22)
+      - [A, B, and H](#A-B-and-H)
+      - [R and Q](#R-and-Q)
+      - [<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmathbf%7B%5CDelta%20t%7D height=12>](#img-srchttpslatexcodecogscomgiflatex5Cdpi7B3007D205Cmathbf7B5CDelta20t7D-height12)
 
   
 
