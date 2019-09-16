@@ -1,4 +1,7 @@
-adapted from [https://rianadon.github.io/blog/2019/04/04/guide-to-h264-streaming-frc.html#org5821553](https://rianadon.github.io/blog/2019/04/04/guide-to-h264-streaming-frc.html#org5821553)
+Adapted from [https://rianadon.github.io/blog/2019/04/04/guide-to-h264-streaming-frc.html#org5821553](https://rianadon.github.io/blog/2019/04/04/guide-to-h264-streaming-frc.html#org5821553)
+
+Prerequisites: `wget`, `brew`, `make`  
+Time to complete: 5 minutes
 
 1. Install `gstreamer-1.0` if not already installed:  
 [Linux](https://gstreamer.freedesktop.org/documentation/installing/on-linux.html?gi-language=c)  
