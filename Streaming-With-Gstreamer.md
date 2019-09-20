@@ -32,7 +32,7 @@ MacOS:
 `$ tar -xf gst-rtsp-server-VERSION.VERSION.VERSION.xz`   
 `$ rm gst-rtsp-server-VERSION.VERSION.VERSION.tar.xz`   
 `$ cd cd gst-rtsp-server-VERSION.VERSION.VERSION`   
-`$ export PKG_CONFIG_PATH=/usr/local/opt/openssl/lib/pkgconfig:/usr/local/opt/libffi/lib/pkgconfig`  
+ONLY IF ON MacOS: `$ export PKG_CONFIG_PATH=/usr/local/opt/openssl/lib/pkgconfig:/usr/local/opt/libffi/lib/pkgconfig`  
 `$ ./configure`   
 `$ make -j4`   
 
