@@ -43,6 +43,5 @@ ONLY IF ON MacOS: `$ export PKG_CONFIG_PATH=/usr/local/opt/openssl/lib/pkgconfig
 
 
 ### Client (must have `gstreamer` installed but does not need the rtsp server):   
-`$ gst-launch-1.0 rtspsrc location=rtsp://SERVER_IP:5800/test latency=0 \
-                               ! rtph264depay ! decodebin ! autovideosink`
+`$ gst-launch-1.0 rtspsrc location=rtsp://SERVER_IP:5800/test latency=0 ! rtph264depay ! decodebin ! autovideosink`
 
