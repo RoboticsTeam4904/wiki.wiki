@@ -111,7 +111,7 @@ Now that we have our measurement sigma points matrix. Below are the equations we
 
 <br/>
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%20%3D%20P'_%7Bk&plus;1%7D-K_%7Bk&plus;1%7DP_%7B%5Ctilde%7Bz%7D_%7Bk&plus;1%7D%5Ctilde%7Bz%7D_%7Bk&plus;1%7D%7DK_%7Bk&plus;1%7D%5ET height=25>
+<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%20%3D%20P%27_%7Bk&plus;1%7D-K_%7Bk&plus;1%7DP_%7B%5Ctilde%7Bz%7D_%7Bk&plus;1%7D%5Ctilde%7Bz%7D_%7Bk&plus;1%7D%7DK_%7Bk&plus;1%7D%5ET height=25>
 
 These are the final equations for the Unscented Kalman Filter! The covariances are estimated similarly as above, but the calculation for the Kalman gain is more complicated...
 
