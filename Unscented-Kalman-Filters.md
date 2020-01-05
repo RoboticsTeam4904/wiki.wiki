@@ -103,7 +103,7 @@ Now that we have our measurement sigma points matrix. Below are the equations we
 
 <br/>
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20K_%7Bk&plus;1%7D%20%3D%20P_%7Bx_%7Bk&plus;1%7Dz_%7Bk&plus;1%7D%7DP_%7Bx_%7Bk&plus;1%7Dz_%7Bk&plus;1%7D%7D%5E%7B-1%7D height=25>
+<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20K_%7Bk&plus;1%7D%20%3D%20P_%7Bx_%7Bk&plus;1%7Dz_%7Bk&plus;1%7D%7DP_%7Bz_%7Bk&plus;1%7Dz_%7Bk&plus;1%7D%7D%5E%7B-1%7D height=25>
 
 <br/>
 
