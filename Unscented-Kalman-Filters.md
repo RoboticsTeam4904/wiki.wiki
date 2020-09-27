@@ -31,7 +31,7 @@ In order to choose sigma points, there are a few variables that we need. Firstly
 
 There are 3 other important variables: <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Calpha height=9>, <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cbeta height=17>, and <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Ckappa height=10>. These variables are called the **scaling parameters**, and to find more information on how to choose them, go to [Implementation Notes](#implementation-notes). These variable, among other things, calculate the scaling factor, <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Clambda height=14>. <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Clambda height=14> is described by the equation:
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Clambda%20%3D%20%5Calpha%5E2%28n&plus;%5Ckappa%29-n height=22>
+<img src="https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Clambda%20%3D%20%5Calpha%5E2%28n&plus;%5Ckappa%29-n" height=22>
 
 #### Choosing our Sigma Points
 
