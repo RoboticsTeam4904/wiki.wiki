@@ -69,15 +69,15 @@ Now, we have to give each of our sigma points weights, which will later be very 
 ### Unscented Transform (Prediction Update Step)
 Now, with our sigma points and weights for our current step, we can do our unscented transform, calculating the next state vector and covariance matrix. First, however, we need to take every sigma point in our sigma point matrix, and feed it into our non-linear function _f_:
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20X%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D%20%3D%20f%28X_k%5E%5Ctext%7B%5Bi%5D%7D%2C%20u_k%29 height=26>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%7BX%27_%7Bk%26plus%3B1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D%20%3D%20f%28X_k%5E%5Ctext%7B%5Bi%5D%7D%2C%20u_k%29 height=26>
 
 This new matrix is only used to get to the next time step covariance and state vector. After the transition has finished, we'll recalculate the real _X<sub>k+1</sub>_ from the equations above. Here are our two equations for our update, using _X'<sub>k+1</sub>_:
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%20%3D%20%5Csum_%7Bi%3D0%7D%5E%7B2n%7D%20W%5E%5Ctext%7B%28m%29%7D_iX%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D height=55>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%20%3D%20%5Csum_%7Bi%3D0%7D%5E%7B2n%7D%20W%5E%5Ctext%7B%28m%29%7D_i%7BX%27_%7Bk%26plus%3B1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D height=55>
 
 <br/>
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20P%27_%7Bk&plus;1%7D%20%3D%20%5Csum_%7Bi%3D0%7D%5E%7B2n%7D%20W%5E%5Ctext%7B%28c%29%7D_i%28X%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29%28X%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29%5ET&plus;Q height=55>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P%27_%7Bk%26plus%3B1%7D%20%3D%20%5Csum_%7Bi%3D0%7D%5E%7B2n%7D%20W%5E%5Ctext%7B%28c%29%7D_i%28%7BX%27_%7Bk%26plus%3B1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%29%28%7BX%27_%7Bk%26plus%3B1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%29%5ET%26plus%3BQ height=55>
 
 
 Q, here, is the process noise—similar to both the EKF and the naive Kalman Filter. The covariance equation works because, as you may notice, the matrix definition is the same as a normal definition of a covariance matrix, except we have weight coefficients instead of dividing by (n-1). If you don't remember this definition of covariance matrices, go [here](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrices).
