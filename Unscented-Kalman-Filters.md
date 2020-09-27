@@ -87,7 +87,7 @@ Q, here, is the process noise—similar to both the EKF and the naive Kalman Fil
 ### Measurement Update Step
 The first thing we have to do in this step is convert our state vector into a sensor measurement, as always. However,this time we are converting all of our sigma points into sensor measurement points—we will denote this matrix as _Z_, and is described with this equation:
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20Z_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D%20%3D%20h%28X%27_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D%29 height=27>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20Z_%7Bk&plus;1%7D%5E%5Ctext%7B%5Bi%5D%7D%20%3D%20h%28%7BX%27_%7Bk&plus;1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D%29 height=27>
 
 <br/>
 
