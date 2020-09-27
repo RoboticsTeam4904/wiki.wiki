@@ -91,7 +91,7 @@ The first thing we have to do in this step is convert our state vector into a se
 
 <br/>
 
-<img src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P%27_%7Bk%26plus%3B1%7D%20%3D%20%5Csum_%7Bi%3D0%7D%5E%7B2n%7D%20W%5E%5Ctext%7B%28c%29%7D_i%28%7BX%27_%7Bk%26plus%3B1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D-%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%29%28%7BX%27_%7Bk%26plus%3B1%7D%7D%5E%5Ctext%7B%5Bi%5D%7D-%7B%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%29%7D%5ET%26plus%3BQ" height=57>
+<img src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bz%7D_%7Bk&plus;1%7D%3D%5Csum_%7Bi%3D0%7D%5E%7B2n%7DW_i%5E%5Ctext%7B%28m%29%7DZ_%7Bk%26plus%3B1%7D%5E%5Ctext%7B%5Bi%5D%7D" height=57>
 
 Now that we have our measurement sigma points matrix. Below are the equations we use to merge our projected and real measurements. Remember that <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cvec%7Bz%7D_%7Bk&plus;1%7D height=19> represents the sensor measurements recorded.
 
