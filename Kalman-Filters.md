@@ -147,7 +147,7 @@ So far, we've only been taking into account the elements of our state vector. We
 
   
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20p_%7Bk&plus;1%7D%20%3D%20p_k%20&plus;%20%5CDelta%20t*v_k%20&plus;%20%5Cfrac%7B1%7D%7B2%7Da_k%5CDelta%20t%5E2  height=20>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20p_%7Bk&plus;1%7D%20%3D%20p_k%20&plus;%20%5CDelta%20t*v_k%20&plus;%20%5Cfrac%7B1%7D%7B2%7Da_k%5CDelta%20t%5E2  height=40>
 
 <br/>
 
@@ -327,7 +327,9 @@ These values depend on what you know about your initial state. There are two opt
 
 1. In this situation, there is a precise starting location. If so, you can initialize your <img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_0  height=18> to be the starting pose, and initialize your P<sub>0</sub> to be a matrix with the variances of the starting location. If the state vector was position and velocity, an example matrix would be
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cbegin%7Bpmatrix%7D%20%5Csigma_p%5E2%20%26%200%20%5C%5C%200%20%26%20%5Csigma_v%5E2%20%5Cend%7Bpmatrix%7D  height=45>. You could find these values simply from the uncertainty of your starting state.
+<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cbegin%7Bpmatrix%7D%20%5Csigma_p%5E2%20%26%200%20%5C%5C%200%20%26%20%5Csigma_v%5E2%20%5Cend%7Bpmatrix%7D  height=45>. 
+
+You could find these values simply from the uncertainty of your starting state.
 
 1. In this situation, the starting location is unknown. Set the state vector to be a zero vector, and set the covariance to have very large values. This would also be a diagonal matrix:
 
