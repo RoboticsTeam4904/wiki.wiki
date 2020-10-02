@@ -327,7 +327,7 @@ These values depend on what you know about your initial state. There are two opt
 
 1. In this situation, there is a precise starting location. If so, you can initialize your <img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_0  height=18> to be the starting pose, and initialize your P<sub>0</sub> to be a matrix with the variances of the starting location. If the state vector was position and velocity, an example matrix would be
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cbegin%7Bpmatrix%7D%20%5Csigma_p%5E2%20%26%200%20%5C%5C%200%20%26%20%5Csigma_v%5E2%20%5Cend%7Bpmatrix%7D  height=45>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20%5Cbegin%7Bpmatrix%7D%20%5Csigma_p%5E2%20%26%200%20%5C%5C%200%20%26%20%5Csigma_v%5E2%20%5Cend%7Bpmatrix%7D  height=45>
 
  
 
