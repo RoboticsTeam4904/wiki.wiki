@@ -147,7 +147,7 @@ So far, we've only been taking into account the elements of our state vector. We
 
   
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20p_%7Bk&plus;1%7D%20%3D%20p_k%20&plus;%20%5CDelta%20t*v_k%20&plus;%20%5Cfrac%7B1%7D%7B2%7Da_k%5CDelta%20t%5E2  height=40>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20p_%7Bk%26plus%3B1%7D%20%3D%20p_k%20%26plus%3B%20%5CDelta%20t%20%5Ccdot%20v_k%20%26plus%3B%20%5Cfrac%7B1%7D%7B2%7Da_k%5CDelta%20t%5E2  height=40>
 
 <br/>
 
@@ -180,7 +180,7 @@ However, we now have to think about how we should update our covariance matrix a
 
 <br/>
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%3D%20AP_kA%5ET&plus;Q  height=20>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20P_%7Bk%26plus%3B1%7D%3D%20AP_kA%5ET%26plus%3BQ  height=20>
 
   
 
@@ -264,7 +264,7 @@ Now, we can use these equations to figure out the intersections of the two senso
 
   
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20K_%7Bk&plus;1%7D%20%3D%20HP%27_%7Bk&plus;1%7DH%5ET%28HP%27_%7Bk&plus;1%7DH%5ET&plus;R%29%5E%7B-1%7D  height=22>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20K_%7Bk%26plus%3B1%7D%20%3D%20HP%27_%7Bk%26plus%3B1%7DH%5ET%28HP%27_%7Bk%26plus%3B1%7DH%5ET%26plus%3BR%29%5E%7B-1%7D  height=22>
 
 <br/>
 
@@ -300,7 +300,7 @@ We've finished all of our equations!
 
 <br/>
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk&plus;1%7D%20%3D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D&plus;K%27_%7Bk&plus;1%7D%28%5Cvec%7Bz%7D_%7Bk&plus;1%7D-H%5Chat%7Bx%7D%27_%7Bk&plus;1%7D%29  height=22>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_%7Bk%26plus%3B1%7D%20%3D%20%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%26plus%3BK%27_%7Bk%26plus%3B1%7D%28%5Cvec%7Bz%7D_%7Bk%26plus%3B1%7D-H%5Chat%7Bx%7D%27_%7Bk%26plus%3B1%7D%29  height=22>
 
 <br/>
 
@@ -335,7 +335,7 @@ You could find these values simply from the uncertainty of your starting state.
 
 1. In this situation, the starting location is unknown. Set the state vector to be a zero vector, and set the covariance to have very large values. This would also be a diagonal matrix:
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cbegin%7Bpmatrix%7D%20%5Csigma_p%5E2%20%26%200%20%5C%5C%200%20%26%20%5Csigma_v%5E2%20%5Cend%7Bpmatrix%7D   height=45>, but the <img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Csigma  height=10>s would be large, arbitrary values. The reason why we want these big values is because when we combine the Gaussian blobs, we need an overlap: this overlap won't happen unless our covariance is big enough.
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20%5Cbegin%7Bpmatrix%7D%20%5Csigma_p%5E2%20%26%200%20%5C%5C%200%20%26%20%5Csigma_v%5E2%20%5Cend%7Bpmatrix%7D   height=45>, but the <img  src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Csigma  height=10>s would be large, arbitrary values. The reason why we want these big values is because when we combine the Gaussian blobs, we need an overlap: this overlap won't happen unless our covariance is big enough.
 
   
 
