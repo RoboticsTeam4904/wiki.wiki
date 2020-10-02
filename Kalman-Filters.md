@@ -100,7 +100,7 @@ After we've created this system of representing our prediction, we need to updat
 
   
 
-<img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20p_%7Bk&plus;1%7D%20%3D%20p_k%20&plus;%20%5CDelta%20t*v_k"  width=175>
+<img  src="https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20p_%7Bk%26plus%3B1%7D%20%3D%20p_k%20%26plus%3B%20%5CDelta%20t%20%5Ccdot%20v_k"  width=175>
 
 <br/>
 
@@ -147,7 +147,7 @@ So far, we've only been taking into account the elements of our state vector. We
 
   
 
-<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20p_%7Bk%26plus%3B1%7D%20%3D%20p_k%20%26plus%3B%20%5CDelta%20t%20%5Ccdot%20v_k%20%26plus%3B%20%5Cfrac%7B1%7D%7B2%7Da_k%5CDelta%20t%5E2  height=20>
+<img  src=https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B300%7D%20p_%7Bk%26plus%3B1%7D%20%3D%20p_k%20%26plus%3B%20%5CDelta%20t%20%5Ccdot%20v_k%20%26plus%3B%20%5Cfrac%7B1%7D%7B2%7Da_k%5CDelta%20t%5E2  height=25>
 
 <br/>
 
