@@ -5,8 +5,6 @@
     	* Standard deviation, variance, and random variables
   	* Matrices
     	* Multiplication
-    	* Transpose
-  	* [Linear Maps](https://github.com/RoboticsTeam4904/wiki/wiki/Linear-Maps)
 
 ## Covariance Matrices
 _Covariance matrices, also called normal distributions, are an integral component of the Kalman Filter algorithm. Currently, this article was written primarily for the purpose of preparing readers for different types of these filters._
@@ -18,7 +16,7 @@ _Covariance matrices, also called normal distributions, are an integral componen
 	- [Building the Matrix](#Building-the-Matrix)
 	- [Purpose](#Purpose)
 	- [Properties](#Properties)
-		- [Linear Maps](#Linear-Maps)
+		- [Matrix Multiplication](#Matrix-Multiplication)
 		- [Estimation](#Estimation)
 
 ### Covariances
@@ -55,8 +53,8 @@ For Kalman filters, covariance matrices are useful because they can be used to p
 
 ### Properties
 
-#### Linear Maps
-The relationship between linear maps and covariance matrices makes the matrices particularly useful for Kalman Filters. There is an equation for the new covariance matrix of a random variable vector, based on the original covariance matrix, when it is multiplied by a linear map. This equation is derived below:
+#### Matrix Multiplication
+The relationship between matrix multiplication and covariance matrices makes the matrices particularly useful for Kalman Filters. There is an equation for the new covariance matrix of a random variable vector, based on the original covariance matrix, when it is multiplied by a matrix. This equation is derived below:
 
 <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cbegin%7Balign*%7D%20%5Ctext%7Bcov%7D%28Ax%29%20%26%3D%20E%5B%28Ax-E%5BAx%5D%29%28Ax-E%5BAx%5D%29%5ET%5D%5C%5C%20%26%3DE%5B%28Ax-AE%5Bx%5D%29%28Ax-AE%5Bx%5D%29%5ET%5D%20%5C%5C%20%26%3DE%5BA%28x-E%5Bx%5D%29%28x-E%5Bx%5D%29%5ETA%5ET%5D%20%5C%5C%20%26%3DAE%5Bx-E%5Bx%5D%29%28x-E%5Bx%5D%29%5ET%5DA%5ET%5C%5C%20%26%3DA%5Ctext%7Bcov%7D%28x%29A%5ET%20%5Cend%7Balign*%7D height=140>
 
