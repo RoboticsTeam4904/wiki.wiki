@@ -28,9 +28,6 @@ There are many different types of Kalman Filters, mainly because the most basic 
 1.  [Extended Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Extended-Kalman-Filters)
 
 2.  [Unscented Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Unscented-Kalman-Filters)
-
-3.  [Multi Modal Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Multi-Modal-Kalman-Filters)
-
   
 
 Before reading the articles above, you should probably read this one first. The other articles will assume you understand how the naive filter works, and this articles provides implementation notes that apply to them as well.
