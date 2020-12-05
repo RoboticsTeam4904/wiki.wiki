@@ -60,7 +60,7 @@ We can solve this problem, however, using a linear approximation of our function
 
 Here's is an example to facilitate conceptual understanding. Imagine that you need to find a linear function which maps a more complex function around a certain point. We can do this by using a tangent line, which becomes a **linear approximation** for the function around this mean <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cmu height=13>:
 
-<img src=http://tutorial.math.lamar.edu/Classes/CalcI/LinearApproximations_Files/image001.png height=200>
+<img src=https://tutorial.math.lamar.edu/Classes/CalcI/LinearApproximations_Files/image001.png height=200>
 
 Extending our example, we can imagine a linear approximation of a vector function, which can give us a linear map which we feed into our covariance update. So, we imagine that we have magically obtained a matrix _F<sub>k</sub>_ which is the linear approximation of _f_. Then, our covariance update equation would be:
 
