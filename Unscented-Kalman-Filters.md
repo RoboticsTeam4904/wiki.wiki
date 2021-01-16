@@ -1,12 +1,12 @@
-* **Time Required:** 15-30 minutes.
+* **Time Required:** 30-45 minutes.
 
 * **Prerequisites**  
-	* [Extended Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Extended-Kalman-Filters)
+	* [Kalman Filter Intro](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filter-Intro)
     	* Understanding of all prerequisites
 
 ### Why use the Filter?
 
-After reading the Extended Kalman Filter explanation, you might think, why is this necessary? We already have a great way to use a Kalman Filter with non-linear functions. However, although Extended Kalman Fiters can linearly approximate our functions, they do not do it perfectly—there is certainly room for improvement, because it **does not** produce the optimal approximation for the current state. The Unscented Kalman Filter offers a more precise approximation, which builds and improves on the Extended Kalman Filter.
+After reading the Extended Kalman Filter explanation, you might think, why is this necessary? We already have a great way to use a Kalman Filter with non-linear functions. However, although Extended Kalman Filters can linearly approximate our functions, they do not do it perfectly—there is certainly room for improvement because it **does not** produce the optimal approximation for the current state. The Unscented Kalman Filter offers a more precise approximation, which builds and improves on the Extended Kalman Filter.
 
 ## Unscented Kalman Filter
 
@@ -41,11 +41,11 @@ In the Unscented Kalman filter, we choose _2n+1_ sigma points. We will hold the 
 
 <br/>
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20X%5E%5Ctext%7B%5Bi%5D%7D_k%20%3D%20%5Chat%7Bx%7D_k%20&plus;%20%5Cleft%28%5Csqrt%7B%28n&plus;%5Clambda%29P_k%7D%5Cright%29%5E%5Ctext%7B%5Bi%5D%7D%20i%3D1%2C%20...%2C%20n height=42>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20X%5E%5Ctext%7B%5Bi%5D%7D_k%20%3D%20%5Chat%7Bx%7D_k%20%26plus%3B%20%5Cleft%28%5Csqrt%7B%28n%26plus%3B%5Clambda%29P_k%7D%5Cright%29%5E%5Ctext%7B%5Bi%5D%7D%20i%3D1%2C%20...%2C%20n height=42>
 
 <br/>
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20X%5E%5Ctext%7B%5Bi%5D%7D_k%20%3D%20%5Chat%7Bx%7D_k%20-%20%5Cleft%28%5Csqrt%7B%28n&plus;%5Clambda%29P_k%7D%5Cright%29%5E%5Ctext%7B%5Bi-n%5D%7D%20i%3Dn&plus;1%2C%20...%2C%202n height=42>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20X%5E%5Ctext%7B%5Bi%5D%7D_k%20%3D%20%5Chat%7Bx%7D_k%20-%20%5Cleft%28%5Csqrt%7B%28n%26plus%3B%5Clambda%29P_k%7D%5Cright%29%5E%5Ctext%7B%5Bi-n%5D%7D%20i%3Dn%26plus%3B1%2C%20...%2C%202n height=42>
 
 These equations define all _2n +1_ rows of the sigma points matrix. Notice that the first sigma point is simply the mean. From these equations, the most important element is the square root—notice that we simply multiply our covariance matrix by a constant, and then find a matrix _A_ such that _AA_ is <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%28n&plus;%5Clambda%29P_k height=19>. By putting the [i] and [i-n], we index into that row vector.
 
@@ -56,7 +56,7 @@ Now, we have to give each of our sigma points weights, which will later be very 
 
 <br/>
 
-<img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20W_0%5E%5Ctext%7B%28c%29%7D%20%3D%20%5Cfrac%7B%5Clambda%7D%7Bn&plus;%5Clambda%7D%20&plus;%20%281-%5Calpha%5E2&plus;%5Cbeta%29 height=39>
+<img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20W_0%5E%5Ctext%7B%28c%29%7D%20%3D%20%5Cfrac%7B%5Clambda%7D%7Bn%26plus%3B%5Clambda%7D%20%26plus%3B%20%281-%5Calpha%5E2%26plus%3B%5Cbeta%29 height=39>
 
 <br/>
 
