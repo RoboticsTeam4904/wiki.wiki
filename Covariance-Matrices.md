@@ -1,4 +1,4 @@
-* **Time Required:** 10-15 minutes.
+* **Time Required:** 30-45 minutes.
 
 * **Prerequisites**  
 	* Basic Statistics
@@ -7,7 +7,7 @@
     	* Multiplication
 
 ## Covariance Matrices
-_Covariance matrices, also called normal distributions, are an integral component of the Kalman Filter algorithm. Currently, this article was written primarily for the purpose of preparing readers for different types of these filters._
+_Covariance matrices are an integral component of the Kalman Filter algorithm. This article was written primarily for the purpose of preparing readers for the specifics of Kalman Filters._
 
 - [Covariance Matrices](#Covariance-Matrices)
 	- [Covariances](#Covariances)
@@ -60,13 +60,13 @@ The relationship between matrix multiplication and covariance matrices makes the
 
 #### Estimation
 
-Given many "points," which are vectors of random variables, it is possible to estimate a covariance matrix—this is similar to using a dataset to estimate a variance. The equation for doing so is shown below:
+Given many "points," which are vectors of random variables, it is possible to estimate a covariance matrix—this is similar to using a dataset to estimate variance. The equation for doing so is shown below:
 
 <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5CSigma%20%3D%20%5Cfrac%7B1%7D%7Bn-1%7D%5Csum_%7Bi%3D0%7D%5E%7Bn%7D%28x_i-E%5Bx%5D%29%28x_i-E%5Bx%5D%29%5ET height=50>
 
 In this equation, x represents a sample of "points."
 
-If you read this article as a prerequisite to understanding Kalman Filters, you should now go to [this article](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
+If you're reading this article as a prerequisite to understanding Kalman Filters, you should now go to [this article](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
 
 
 Sources:
