@@ -1,15 +1,17 @@
-* **Time Required:** 15-30 minutes.
+* **Time Required:** 30-45 minutes.
 
 * **Prerequisites**  
-	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filters)
+	* [Kalman Filters](https://github.com/RoboticsTeam4904/wiki/wiki/Kalman-Filter-Intro)
     	* Understanding of all prerequisites
 	* Multivariable Calculus
     	* Jacobian Matrices
 
 ### Why Use the filter?
+DISCLAIMER: Extended Kalman Filters are not currently used in Team 4904's localization systems.
+
 Before understanding how the Extended Kalman Filter works, it's important to understand the need. When we made the normal Kalman Filter, we made an important assumption, that our state was linear. We did this in two, independent places:
 
-1. In  the control update and the state update, we used the matrices _A_ and _B_ to transform our input data: however, the fact that we use these matrices assumes linearity—we can only manipulate the state vector and control input linearly...
+1. In the control update and the state update, we used the matrices _A_ and _B_ to transform our input data: however, the fact that we use these matrices assumes linearity—we can only manipulate the state vector and control input linearly...
 
 ## Extended Kalman Filter
 
@@ -74,7 +76,7 @@ Finally, now, we can figure out what our _F<sub>k</sub>_ is. We can differentiat
 
 In this definition, the _f<sub>i</sub>_ term is the function that calculates the ith element of the updated state vector from the previous state vector. <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20f_i%28%5Chat%7Bx%7D_k%29 height=20> calculates the ith element of <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D%27_%7Bk&plus;1%7D height=20>. Every _x<sub>i</sub>_ is the ith element of the input state vector.
 
-_F<sub>k</sub>_ remains constant in terms of _x<sub>i</sub>_, but in every time step the actual values of each element have to be plugged in, given <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_k"  width="17"/>. To learn more, go to [Jacobian Matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Jacobian-Matrices).
+_F<sub>k</sub>_ remains constant in terms of _x<sub>i</sub>_, but in every time step the actual values of each element have to be plugged in, given <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Chat%7Bx%7D_k"  width="17"/>. 
 
 So, our prediction update step equations:
 
