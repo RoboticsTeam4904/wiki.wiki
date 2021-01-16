@@ -7,9 +7,6 @@
 	* Understanding of [covariance matrices](https://github.com/RoboticsTeam4904/wiki/wiki/Covariance-Matrices).
 
 	* Understanding of [Gaussian distributions](https://github.com/RoboticsTeam4904/wiki/wiki/Gaussian-Distributions).
-
-	* Familiarity with a [state space](https://github.com/RoboticsTeam4904/wiki/wiki/State-Spaces).
-
   
   
 
