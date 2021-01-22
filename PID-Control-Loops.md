@@ -25,3 +25,9 @@ PID is a commonly used control loop that can be used in many different situation
 # How to tune PID
 
 When tuning PID, you are adjusting the constants of the function to minimize the time it takes to reach and stabilize at the set point. It is mostly trial and error :/
+
+## PID Autotuning
+The team has worked on developing a program to automatically tune PID constants. It is currently untested and in-progress but we think it's going somewhere.
+Repository: https://github.com/RoboticsTeam4904/ControlLoops
+
+Research and notes on automatic PID tuning: https://docs.google.com/document/d/11MpN59oI3u6a_XNqGBEJ8kKd2HwTCIlV/edit
