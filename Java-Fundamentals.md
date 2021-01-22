@@ -295,9 +295,11 @@ The synchronized and volatile keywords aren't used very often in FRC programming
 
 ## Challenges and Practice
 
-Check out [Coding Bat](https://codingbat.com/java) for cool puzzles in java. Check out the different problems and find a difficulty that's right for you (hopefully a little beyond what you're familiar with). Also this could be cool: [Top Coder Problems](https://community.topcoder.com/tc?module=ProblemArchive).
-
 Try using an object oriented structure to represent any system of your choice! Maybe model traffic (encode roads, cars, drivers, etc.) or club schedules for different students and see if you can simulate them. Make sure to restrict information and methods to be visible only to classes that should be able to see them, and experiment with different inheritances and other features of Java. Do show us what you end up coding!
 
+Try writing a state machine based simulation using object oriented structure! A popular one that you may have heard of is [Conway's Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life#Rules). Read these rules and then try writing a program that can simulate them, or another set of rules that you come up with. Think about what abstractions you can make: outline what classes you will need and what information they will share before you write them in code. Also think about how you could abstract out the rules of the simulation, such as dimensions of the grid (2d, 3d, 4d), size of the grid and cells, number of neighbors needed for survival and reproduction, etc. Could you introduce other attributes such as different shapes or colors (inheritance could be helpful here)?
 
+Try recreating a classic videogame such as pong, breakout, pacman, tetris, etc! How can you use object oriented structure to make your code easier to write and understand? Could you write a simple framework (game engine) and use it to potentially make multiple classic games?
+
+Check out [Coding Bat](https://codingbat.com/java) for cool puzzles in java. Check out the different problems and find a difficulty that's right for you (hopefully a little beyond what you're familiar with). Also this could be cool: [Top Coder Problems](https://community.topcoder.com/tc?module=ProblemArchive).
 
