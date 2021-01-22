@@ -31,3 +31,7 @@ The team has worked on developing a program to automatically tune PID constants.
 Repository: https://github.com/RoboticsTeam4904/ControlLoops
 
 Research and notes on automatic PID tuning: https://docs.google.com/document/d/11MpN59oI3u6a_XNqGBEJ8kKd2HwTCIlV/edit
+
+# Practice problems
+If you want to try implementing PID in different scenarios, this is a good place to start:
+https://janismac.github.io/ControlChallenges/
