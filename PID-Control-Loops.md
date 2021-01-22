@@ -1,0 +1,27 @@
+This page has information on proportional-integral-derivative (PID) control loops.
+
+# What is PID?
+
+PID is a type of control loop, which is a calibration algorithm to help a system reach a set point. It uses a function that takes in past differences from the set point to change, for example, the  voltage of a motor. There are three constants in this function to be tuned.
+
+[trigger warning: math]
+
+**P** is the proportional constant, which is a multiplier or weight for the distance from the set point
+**I** is the integral constant, the weight for the sum of past error values
+**D** is the derivative constant, the weight for the change in error
+
+This makes the final equation:
+F(error, errorSum, deltaError) = P\*error + I\*errorSum + d\*deltaError
+
+![](https://www.controleng.com/wp-content/uploads/sites/2/2014/08/CTL1408_WEB_F1_PID-Valin_Fig1_PID-control_loopslider.jpg)
+
+## Visualization of the effects of PID constants
+![](https://upload.wikimedia.org/wikipedia/commons/3/33/PID_Compensation_Animated.gif)
+
+# When is it used?
+
+PID is a commonly used control loop that can be used in many different situations, but it works best with relationships that change slowly or non-linear. A few examples include titrations, adjusting water flow by turning the faucet, or correlating motor voltage with velocity.
+
+# How to tune PID
+
+When tuning PID, you are adjusting the constants of the function to minimize the time it takes to reach and stabilize at the set point. It is mostly trial and error :/
