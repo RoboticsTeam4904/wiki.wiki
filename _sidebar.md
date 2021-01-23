@@ -1,4 +1,3 @@
-[Outline and Table of Contents](https://github.com/RoboticsTeam4904/wiki/wiki/Outline-and-Table-of-Contents)
 1. [Home](https://github.com/RoboticsTeam4904/wiki/wiki)
 1. Introduction and Setup
     * [Git Essentials](https://github.com/RoboticsTeam4904/wiki/wiki/Git-Essentials)
