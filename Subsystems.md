@@ -1,6 +1,6 @@
 ## What are subsystems?
 
-**Subsystems** are objects that represent physical components in the robot, with methods/subclasses that programmatically define their functionality. Some examples, include the [`Motor`](https://github.com/RoboticsTeam4904/standard/blob/master/subsystems/motor/Motor.java), which contains fundamental motor functionality, and various [chassis subsystems](https://github.com/RoboticsTeam4904/standard/tree/master/subsystems/chassis). Depending on the year, some of the subsystems that we may need to implement include elevators, arms, and other robot systems that vary based on the game.
+**Subsystems** are objects that represent physical components in the robot, with methods/subclasses that programmatically define their functionality. Some examples include the [`Motor`](https://github.com/RoboticsTeam4904/standard/blob/master/subsystems/motor/Motor.java), which contains fundamental motor functionality, and various [chassis subsystems](https://github.com/RoboticsTeam4904/standard/tree/master/subsystems/chassis). Depending on the year, some of the subsystems that we may need to implement include elevators, arms, and other robot systems that vary based on the game.
 
 ## Creating a subsystem
 
