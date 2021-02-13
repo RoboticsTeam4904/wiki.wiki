@@ -14,5 +14,6 @@ In a **ParallelRaceGroup**, all the commands will be run at the same time, but t
 In a **ParallelDeadlineGroup**, all the commands will be run at the same time, and the command group will end once a specified command in the group finishes.
 
 # Command Scheduler
+The command scheduler is a class that manages all commands by checking if commands are ready to run and initializing them. The command scheduler is a singleton class, so it only has one global instance. To access it, use `CommandScheduler.getInstance()`
 
 # Creating Commands
