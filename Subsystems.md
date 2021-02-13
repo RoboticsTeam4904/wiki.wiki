@@ -10,7 +10,7 @@ All custom subsystems extend the [`SubsystemBase`](https://first.wpi.edu/FRC/rob
 
 For example, consider the [`PositionSensorMotor`](https://github.com/RoboticsTeam4904/standard/blob/master/subsystems/motor/PositionSensorMotor.java) (extending [`SensorMotor`](https://github.com/RoboticsTeam4904/standard/blob/master/subsystems/motor/SensorMotor.java) > [`Motor`](https://github.com/RoboticsTeam4904/standard/blob/master/subsystems/motor/Motor.java) > [`SubsystemBase`](https://first.wpi.edu/FRC/roborio/release/docs/java/edu/wpi/first/wpilibj2/command/SubsystemBase.html)). The constructor of `PositionSensorMotor` requires a `MotionController`, and uses this controller to set position:
 ```java
-Public class PositionSensorMotor extends SensorMotor {
+public class PositionSensorMotor extends SensorMotor {
     public PositionSensorMotor(String name, boolean isInverted, SpeedModifier speedModifier,
 		MotionController motionController, SpeedController... motors) {
 	super(name, isInverted, speedModifier, motionController, motors);
