@@ -4,10 +4,14 @@ Commands have three states: initializing, executing, and ending.
 (WIP, might move these into separate pages later)
 # Command Groups
 Command groups are used when multiple commands are run together. For example, an intake mechanism might require a roller spinning command and a piston closing command.
+
 In a **SequentialCommandGroup**, the commands will be run in sequence: the next command in the group will only be run once the previous one finishes.
+
 In a **ParallelCommandGroup**, all the commands in the group will be run at the same time, and the command group will only end once every command in it has finished.
+
 In a **ParallelRaceGroup**, all the commands will be run at the same time, but the command group will end once the first command finishes, ending every other command in the group.
-In a **ParallelDeadlineGroup, all the commands will be run at the same time, and the command group will end once a specified command in the group finishes.
+
+In a **ParallelDeadlineGroup**, all the commands will be run at the same time, and the command group will end once a specified command in the group finishes.
 
 # Command Scheduler
 
