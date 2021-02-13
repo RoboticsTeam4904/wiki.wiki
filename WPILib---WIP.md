@@ -15,8 +15,8 @@
         * Chassis
         * Motor
 - Custom
-    * Controllers
-        * Motion controllers
+    * Controllers - Darrow
+        * Motion controllers - Darrow
     * Sensors
         * Encoders
     * Human Input
