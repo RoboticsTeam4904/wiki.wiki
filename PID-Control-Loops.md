@@ -13,6 +13,10 @@ PID is a type of control loop, which is a calibration algorithm to help a system
 This makes the final equation:
 F(error, errorSum, deltaError) = P\*error + I\*errorSum + d\*deltaError
 
+There is also sometimes a feed forward, or constant term usually called F. This can be used to push a motor to output a high enough force to move if it does not begin moving immediately (although the F term is never really needed, it can be helpful and make a loop run better). With F, the equation looks like:
+
+F(error, errorSum, deltaError) = P\*error + I\*errorSum + d\*deltaError + F
+
 ![](https://www.controleng.com/wp-content/uploads/sites/2/2014/08/CTL1408_WEB_F1_PID-Valin_Fig1_PID-control_loopslider.jpg)
 
 ## Visualization of the effects of PID constants
@@ -24,7 +28,7 @@ PID is a commonly used control loop that can be used in many different situation
 
 # How to tune PID
 
-When tuning PID, you are adjusting the constants of the function to minimize the time it takes to reach and stabilize at the set point. It is mostly trial and error :/
+When tuning PID, you are adjusting the constants of the function to minimize the time it takes to reach and stabilize at the set point. It is mostly trial and error :/. That being said, it is generally easier to first tune any feed forward constants (F) and the P term, then move on to the D term if the desired performance is not achieved. Finally, if the desired performance is still not achieved, an I term can be introduced, but make sure to start with a VERY small one. While tuning each of these parameters, first start with order of magnitude adjustments to find something close to the desired result and then start getting in to the weeds. After tuning a P loop as well as it will get, you may have to readjust the P term after adding more terms, for example.
 
 ## PID Autotuning
 The team has worked on developing a program to automatically tune PID constants. It is currently untested and in-progress but we think it's going somewhere.
