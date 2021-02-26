@@ -20,7 +20,7 @@ The main idea of this filter is that instead of solely using the mean, like the 
 	- [Unscented Transform (Prediction Update Step)](#unscented-transform-prediction-update-step)
 	- [Measurement Update Step](#measurement-update-step)
 	- [Implementation Notes](#implementation-notes)
-		- [Choosing <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Calpha%7D height=9>, <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Ckappa%7D height=11>, and <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Cbeta%7D height=16>](#choosing-img-srchttpslatexcodecogscomsvglatex5cdpi7b3007d205cboldsymbol7b5calpha7d-height9-img-srchttpslatexcodecogscomgiflatex5cdpi7b3007d205cboldsymbol7b5ckappa7d-height11-and-img-srchttpslatexcodecogscomsvglatex5cdpi7b3007d205cboldsymbol7b5cbeta7d-height16)
+		- [Choosing <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Calpha%7D height=9>, <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Ckappa%7D height=11>, and <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Cbeta%7D height=16>](#choosing-parameters)
 
 ### Sigma Points
 Sigma points are the points we use to build your future Gaussian distribution and state vector. While in an Extended Kalman Filter, you simply use the mean to predict the new distribution, in this case you use multiple points. Additionally, because we use more than one point, we no longer have to use a Jacobian Matrix (or derivatives). This means that our function that converts state vectors to sensor measurements **does not** need to be differentiable—it could even be a piecewise function!
@@ -121,7 +121,7 @@ These are the final equations for the Unscented Kalman Filter! The covariances a
 ### Implementation Notes
 These implementation notes provide explanations for variables in the algorithm.
 
-#### Choosing <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Calpha%7D height=9>, <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Ckappa%7D height=11>,  and <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Cbeta%7D height=16>
+#### <a name="choosing-parameters"></a> Choosing <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Calpha%7D height=9>, <img src=https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Ckappa%7D height=11>, and <img src=https://latex.codecogs.com/svg.latex?%5Cdpi%7B300%7D%20%5Cboldsymbol%7B%5Cbeta%7D height=16>
 
 These are the three variables which we use for determining lambda, and our sigma points in general. However, we didn't discuss how to choose these variables.
 
