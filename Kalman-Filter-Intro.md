@@ -118,7 +118,7 @@ Now that we can calculate the updated state vector, we need to update the covari
 
   
 
-<img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20Cov%28Ax%29%20%3D%20ACov%28x%29A%5ET"  height=21>
+<img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20%5Ctext%7BCov%7D%28Ax%29%20%3D%20A%5Ctext%7BCov%7D%28x%29A%5ET"  height=21>
 
 <br/>
 <img  src="https://latex.codecogs.com/gif.latex?%5Cdpi%7B300%7D%20P_%7Bk&plus;1%7D%3D%20AP_kA%5ET"  height=21>
