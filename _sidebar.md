@@ -9,6 +9,9 @@
     * [Kalman Filter](https://github.com/RoboticsTeam4904/wiki/wiki/Unscented-Kalman-Filters) <!-- TODO: Update with the implementation-centered Kalman Filter article-->
     * Monte-Carlo Localization
 1. [Standard, WPILib, and Command-Based Programming](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib---WIP)
+    * Robot and RobotMap
+    * [Commands](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands)
     * [Subsystems](https://github.com/RoboticsTeam4904/wiki/wiki/Subsystems)
+    * Custom
 1. The Control System
     * [CAN](https://github.com/RoboticsTeam4904/wiki/wiki/CAN)
