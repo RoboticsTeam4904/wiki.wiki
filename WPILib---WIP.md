@@ -16,7 +16,7 @@
         * Motor
 - Custom
     * Controllers - Darrow
-        * Motion controllers - Darrow
+    * Motion controllers - Darrow
     * Sensors
         * Encoders
     * Human Input
