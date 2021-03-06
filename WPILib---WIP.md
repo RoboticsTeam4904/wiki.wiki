@@ -1,5 +1,5 @@
 - Robot/RobotMap - Ben
-* (Commands)[https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands]
+* [Commands](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands)
     * Overview - Isabelle and Molly
     * [Command Groups](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands#command-groups)
     * [Creation](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands#creating-commands)
