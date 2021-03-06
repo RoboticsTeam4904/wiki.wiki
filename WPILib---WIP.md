@@ -1,8 +1,8 @@
 - Robot/RobotMap - Ben
-* Commands
+* (Commands)[https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands]
     * Overview - Isabelle and Molly
-    * Command Groupings
-    * Creation
+    * [Command Groups](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands#command-groups)
+    * [Creation](https://github.com/RoboticsTeam4904/wiki/wiki/WPILib:-Commands#creating-commands)
     * Standard/built-in
         * Chassis
         * Motors
