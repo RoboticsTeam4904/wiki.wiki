@@ -17,4 +17,7 @@ A short description of the article to be used as a preview
 Once you've put your conforming markdown file into the `posts` directory and any resources in the `static/posts` directory, run the repository as a rust crate to build the posts website. See the website repository's [readme](https://github.com/RoboticsTeam4904/4904-web) for how to that.
 
 ## Main
-The main part of the website is written in vue and also statically constructed. 
+The main part of the website is written in [Vue](https://vuejs.org/) and also statically constructed. If you've never used Vue before, don't worry. The majority of edits can be done by simply editing the html in .vue files in the `src` and `src/components` directories of the website repository. If you know basic html, you should be fine. To build this part of the website, follow the instructions in the website repository's [readme](https://github.com/RoboticsTeam4904/4904-web). 
+
+## Infrastructure
+Once you've built both the posts and main part of the website, you will need to host the generated html, etc. All the files that you need to host should be located in the `dist` directory. As of the writing of this article, we currently host the website using AWS. Specifically, we use an S3 Bucket because the site can be completely statically hosted. To upload, remove, and replace the files that are being hosted at [https://www.botprovoking.org/posts.html?](https://www.posts.botprovoking.org/posts.html?), edit the AWS bucket. To do so, first, sign in as an IAM user at [https://aws.amazon.com/](https://aws.amazon.com/). The credentials for this account should be known by current members on the team.
