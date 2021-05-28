@@ -22,10 +22,13 @@ The main part of the website is written in [Vue](https://vuejs.org/) and also st
 ## Infrastructure
 Once you've built both the posts and main part of the website, you will need to host the generated html, etc. All the files that you need to host should be located in the `dist` directory. As of the writing of this article, we currently host the website using AWS. Specifically, we use an S3 Bucket because the site can be completely statically hosted. To upload, remove, and replace the files that are being hosted at [https://www.botprovoking.org/posts.html?](https://www.posts.botprovoking.org/posts.html?), edit the AWS bucket. To do so, first, sign in as an IAM user at [https://aws.amazon.com/](https://aws.amazon.com/) as shown below. The credentials for this account should be known by current members on the team.
 <img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/account.png" width="800"/> <img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/login.png" width="800"/>
+
 Once you've logged in, navigate to the S3 service:
-<img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/main%20page.png" width="800/>
-<img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/services.png" width="800/>
+
+<img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/main%20page.png" width="800"/> <img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/services.png" width="800"/>
+
 From here, enter into the `prov-web-core` bucket:
-<img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/buckets.png" width="800/>
-<img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/prov-web-core.png" width="800/>
-Now, just use the UI to add and delete files. If you want, you can copy all of the contents of the `dist` directory from the website repo into this bucket. When uploading make sure you always set their visibility to public (this can also be done to already uploaded files using the `actions` button). It might take a little bit before [https://www.botprovoking.org/posts.html?](https://www.posts.botprovoking.org/posts.html?) updates with the new files you've uploaded, so be patient.
+
+<img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/buckets.png" width="800"/> <img src="https://github.com/RoboticsTeam4904/wiki/blob/master/aws-tutorial/prov-web-core.png" width="800"/>
+
+Now, just use the UI to add and delete files. If you want, you can copy all of the contents of the `dist` directory from the website repo into this bucket. When uploading files, always make sure you've set their visibility to public (this can also be done to already uploaded files using the `actions` button). It might take a little bit before [https://www.botprovoking.org/posts.html?](https://www.posts.botprovoking.org/posts.html?) updates with the new files you've uploaded, so be patient.
